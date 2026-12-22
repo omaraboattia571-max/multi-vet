@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تتبع الطلب - Multi Vet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Changa:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0a1211;--ink:#f3f8f7;--muted:#a7bcB7;--green:#5fd6a4;--line:rgba(255,255,255,.09)}
+    *{box-sizing:border-box} body{margin:0;font-family:'Cairo',sans-serif;background:var(--bg);color:var(--ink)}
+    .wrap{width:min(900px,92%);margin:30px auto}
+    .card{background:#101b19;border:1px solid var(--line);border-radius:20px;padding:24px}
+    h1{font-family:'Changa',sans-serif;margin:0}
+    .muted{color:var(--muted)}
+    .row{display:flex;gap:12px;flex-wrap:wrap}
+    input{padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#111d1b;color:#fff;font-family:'Cairo',sans-serif;flex:1;min-width:180px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 22px;border-radius:12px;border:1px solid transparent;background:#1f9a73;color:#fff;font-weight:800;font-family:'Cairo',sans-serif;cursor:pointer;text-decoration:none}
+    .btn-ghost{background:transparent;border-color:rgba(255,255,255,.18)}
+    .status{margin-top:20px;padding:18px;border-radius:16px;background:#0c1716;border:1px solid var(--line);line-height:2}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+    .step{padding:14px;border-radius:14px;border:1px solid var(--line);background:#0c1716;text-align:center;color:#8fa19d;font-weight:700}
+    .step.active{border-color:rgba(95,214,164,.45);color:#dff8ee;background:rgba(95,214,164,.08)}
+    @media (max-width:700px){.steps{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
+        <div>
+          <h1>تتبع طلبك</h1>
+          <p class="muted" style="margin:8px 0 0">أدخل رقم الطلب ورقم الهاتف لمعرفة حالة الطلب.</p>
+        </div>
+        <a class="btn btn-ghost" href="index.html">العودة للموقع</a>
+      </div>
+      <div class="row" style="margin-top:18px">
+        <input id="orderId" placeholder="رقم الطلب (مثال: MV-20261221-1234)">
+        <input id="phone" placeholder="رقم الهاتف">
+        <button class="btn" id="trackBtn" type="button">تتبع</button>
+      </div>
+      <div id="result"></div>
+    </div>
+  </div>
+  <script>
+    const KEY='multivet_orders';
+    function getOrders(){ try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []} }
+    function money(n){ n=Number(n)||0; return n>0 ? n+' ج.م' : 'يتم التأكيد'; }
+    function statusIndex(s){ return ['جديد','قيد التجهيز','تم الشحن','تم التسليم'].indexOf(s); }
+    function renderOrder(o){
+      const idx = statusIndex(o.status);
+      const steps = ['جديد','قيد التجهيز','تم الشحن','تم التسليم'];
+      const stepsHtml = steps.map((s,i)=>`<div class="step ${idx>=i?'active':''}">${s}</div>`).join('');
+      document.getElementById('result').innerHTML = `
+        <div class="status">
+          <div><strong>رقم الطلب:</strong> ${o.id}</div>
+          <div><strong>الحالة:</strong> ${o.status || 'جديد'}</div>
+          <div><strong>الاسم:</strong> ${o.name || ''}</div>
+          <div><strong>الهاتف:</strong> ${o.phone || ''}</div>
+          <div><strong>العنوان:</strong> ${o.address || ''}</div>
+          <div><strong>طريقة الدفع:</strong> ${o.payment || ''}</div>
+          <div><strong>الإجمالي:</strong> ${money(o.total)}</div>
+          <div><strong>المنتجات:</strong> ${(o.items||[]).map(i=>`${i.name} × ${i.qty}`).join('، ')}</div>
+          <div><strong>موعد الوصول المتوقع:</strong> خلال 24 إلى 72 ساعة (يتم التأكيد هاتفياً)</div>
+          <div class="steps">${stepsHtml}</div>
+        </div>`;
+    }
+    function track(){
+      const id = document.getElementById('orderId').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const orders = getOrders();
+      const o = orders.find(x => x.id === id && (!phone || x.phone === phone));
+      if(!o){ document.getElementById('result').innerHTML = '<div class="status">لم يتم العثور على الطلب. تأكد من رقم الطلب ورقم الهاتف.</div>'; return; }
+      renderOrder(o);
+    }
+    document.getElementById('trackBtn').addEventListener('click', track);
+    const params = new URLSearchParams(location.search);
+    if(params.get('order')) document.getElementById('orderId').value = params.get('order');
+    if(params.get('phone')) document.getElementById('phone').value = params.get('phone');
+    if(params.get('order')) track();
+  </script>
+</body>
+</html>

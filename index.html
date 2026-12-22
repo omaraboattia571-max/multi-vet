@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi Vet | مالتي فيت للأدوية البيطرية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Changa:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0a1211;--bg2:#111c1a;--ink:#f3f8f7;--muted:#a7bcB7;--green:#5fd6a4;--green2:#1f9a73;--line:rgba(255,255,255,.09)}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;font-family:'Cairo',sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+    img,video{display:block;max-width:100%} a{color:inherit;text-decoration:none}
+    .container{width:min(1320px,92%);margin:auto}
+    header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,18,17,.78);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{min-height:86px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand img{height:64px;width:auto;display:block;border-radius:10px}
+    .nav-links{display:flex;gap:28px;font-weight:700;color:#dbe9e6;font-size:15px}
+    .nav-links a:hover{color:var(--green)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 28px;border-radius:12px;font-weight:800;font-family:'Cairo',sans-serif;border:1px solid transparent;transition:.25s;cursor:pointer}
+    .btn-primary{background:var(--green2);color:#fff}.btn-primary:hover{background:#188562;transform:translateY(-2px)}
+    .btn-ghost{background:transparent;border-color:rgba(255,255,255,.2);color:#fff}.btn-ghost:hover{background:rgba(255,255,255,.06)}
+
+    .hero{position:relative;min-height:100vh;display:flex;align-items:end;padding:140px 0 70px;overflow:hidden}
+    .hero video.bgvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.55) brightness(.48)}
+    .hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,13,12,.84) 0%,rgba(7,13,12,.58) 42%,rgba(7,13,12,.2) 100%),linear-gradient(180deg,rgba(7,13,12,.15),rgba(10,18,17,1) 95%)}
+    .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:end}
+    .kicker{display:inline-flex;align-items:center;gap:10px;color:#cfe4de;font-weight:700;font-size:14px;margin-bottom:22px}
+    .kicker .dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
+    .hero h1{margin:0;font-family:'Changa',sans-serif;font-size:84px;line-height:.95;font-weight:800}
+    .hero h1 span{color:var(--green);display:block}
+    .hero p{margin:28px 0 34px;max-width:650px;color:#d5e5e1;font-size:20px;line-height:2}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+    .hero-side{justify-self:end}
+    .hero-stat{border-right:2px solid rgba(95,214,164,.35);padding:10px 18px 10px 0;margin-bottom:18px}
+    .hero-stat strong{display:block;font-family:'Changa',sans-serif;font-size:28px;color:#fff}
+    .hero-stat span{color:#b7cac6;font-size:14px}
+
+    .sec-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:saturate(.35) brightness(.55) contrast(1.05)}
+    .sec-shade{position:absolute;inset:0;z-index:1;pointer-events:none}
+    .shade-green{background:linear-gradient(180deg,rgba(10,24,20,.84) 0%,rgba(18,72,58,.55) 45%,rgba(10,22,19,.92) 100%)}
+    .shade-dark{background:linear-gradient(180deg,rgba(10,20,18,.88) 0%,rgba(14,45,38,.58) 45%,rgba(10,18,17,.94) 100%)}
+    .shade-side{background:linear-gradient(100deg,rgba(10,20,18,.92) 0%,rgba(22,78,62,.42) 50%,rgba(10,20,18,.90) 100%)}
+    .with-video{position:relative;overflow:hidden}
+    .with-video > .container,.with-video > .video-strip-inner{position:relative;z-index:2}
+    .video-strip{position:relative;overflow:hidden;min-height:420px;display:flex;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .video-strip-inner{width:min(1200px,calc(100% - 48px));margin:0 auto;padding:70px 0;position:relative;z-index:2}
+    .video-strip h3{margin:0 0 10px;font-family:'Changa',sans-serif;font-size:48px;line-height:1.1}
+    .video-strip p{margin:0;color:#d2e2dc;font-size:20px;max-width:700px;line-height:1.9}
+
+    .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;background:#0d1816;overflow:hidden}
+    .ticker-track{display:flex;gap:40px;white-space:nowrap;animation:ticker 26s linear infinite;font-family:'Changa',sans-serif;font-size:18px;color:#d8e8e4}
+    .ticker-track i{color:var(--green);font-style:normal}
+    @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+    section{padding:100px 0}
+    .sec-label{display:flex;align-items:center;gap:12px;color:var(--green);font-weight:800;font-size:14px;margin-bottom:16px}
+    .sec-label:before{content:"";width:28px;height:2px;background:var(--green)}
+    .sec-title{margin:0;font-family:'Changa',sans-serif;font-size:54px;line-height:1.05;font-weight:800}
+    .sec-desc{margin:18px 0 0;color:#aebfbb;font-size:18px;line-height:2;max-width:680px}
+    .sec-head{margin-bottom:46px}
+    .sec-head.row{display:flex;justify-content:space-between;gap:30px;align-items:end;flex-wrap:wrap}
+
+    .about-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:50px;align-items:center}
+    .about-img{border-radius:26px;overflow:hidden;height:600px;position:relative}
+    .about-img img{width:100%;height:100%;object-fit:cover;filter:brightness(.88)}
+    .about-img .tag{position:absolute;bottom:24px;right:24px;background:rgba(10,18,17,.75);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);padding:16px 20px;border-radius:14px}
+    .about-img .tag strong{display:block;font-family:'Changa',sans-serif;font-size:22px}
+    .about-img .tag span{color:#b8c9c5;font-size:14px}
+    .points{margin-top:34px}.point{display:flex;gap:18px;padding:20px 0;border-top:1px solid var(--line)}
+    .point-n{font-family:'Changa',sans-serif;color:var(--green);font-weight:800;min-width:34px;font-size:18px}
+    .point h4{margin:0 0 5px;font-family:'Changa',sans-serif;font-size:22px}
+    .point p{margin:0;color:#aebfbb;line-height:1.9}
+
+    /* MOTION */
+    .motion{background:#0d1816;padding:100px 0}
+    .motion-wrap{margin-top:34px;border-radius:28px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#0a1312}
+    .motion-stage{position:relative;width:100%;aspect-ratio:16/8;overflow:hidden;background:#101a19}
+    .scene{position:absolute;inset:0;opacity:0;transform:scale(1.04);transition:opacity .55s ease, transform .8s ease}
+    .scene.active{opacity:1;transform:scale(1);z-index:2}
+    .scene-bg{position:absolute;inset:0}.scene-bg svg{width:100%;height:100%;display:block}
+    .scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.75) brightness(.72)}
+    .scene-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.10) 0%, rgba(0,0,0,.15) 40%, rgba(0,0,0,.55) 100%)}
+    .scene-caption{position:absolute;bottom:26px;right:30px;z-index:5;background:rgba(8,14,13,.68);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);padding:14px 20px;border-radius:14px}
+    .scene-caption span{display:block;color:var(--green);font-size:12px;font-weight:800;margin-bottom:4px}
+    .scene-caption h4{margin:0;font-family:'Changa',sans-serif;font-size:24px}
+    .video-stage{background:#0b1413;aspect-ratio:16/8;position:relative}
+    .video-stage video{width:100%;height:100%;object-fit:cover;background:#0b1413}
+    .video-caption{position:absolute;left:0;right:0;bottom:90px;display:flex;justify-content:center;padding:0 24px;pointer-events:none;z-index:2}
+    .video-caption p{margin:0;background:rgba(8,14,13,.72);backdrop-filter:blur(8px);color:#fff;padding:16px 28px;border-radius:14px;font-family:'Changa',sans-serif;font-size:30px;font-weight:700;text-align:center;line-height:1.7;border:1px solid rgba(255,255,255,.1);max-width:920px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+    .audio-wrap{position:absolute;left:20px;right:20px;bottom:18px;z-index:3}
+    .audio-wrap audio{width:100%;height:44px;border-radius:10px}
+    @media (max-width:700px){.video-caption p{font-size:18px;padding:10px 16px}.video-caption{bottom:86px}}
+    .steps-bar{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border-top:1px solid rgba(255,255,255,.08);background:#0a1312}
+    .step-btn{padding:18px 14px;text-align:center;cursor:pointer;border:none;background:transparent;color:#9fb1ad;font-family:'Cairo',sans-serif;font-weight:700;font-size:14px;border-left:1px solid rgba(255,255,255,.06);transition:.25s}
+    .step-btn:last-child{border-left:none}
+    .step-btn:hover{background:rgba(255,255,255,.04);color:#fff}
+    .step-btn.active{background:rgba(95,214,164,.1);color:var(--green);box-shadow:inset 0 -3px 0 var(--green)}
+    .step-btn small{display:block;font-family:'Changa',sans-serif;font-size:12px;opacity:.8;margin-bottom:4px}
+    .motion-note{margin-top:14px;color:#8ea3a0;font-size:14px}
+
+    /* motion animations */
+    .mgfx .scene{transition:opacity .7s ease, transform .9s ease}
+    .mgfx .scene .scene-bg{animation:kenburns 4.2s ease-in-out both}
+    @keyframes kenburns{from{transform:scale(1) translateX(0)}to{transform:scale(1.03) translateX(-1%)}}
+    /* scene 1: typing */
+    .type-mask{animation:typeReveal 3.2s steps(18,end) infinite}
+    @keyframes typeReveal{0%,10%{width:0}55%,85%{width:210px}100%{width:210px}}
+    .caret{animation:caretBlink .7s steps(1,end) infinite, caretMove 3.2s steps(18,end) infinite}
+    @keyframes caretBlink{0%,50%{opacity:1}51%,100%{opacity:0}}
+    @keyframes caretMove{0%,10%{transform:translateX(0)}55%,85%{transform:translateX(150px)}100%{transform:translateX(150px)}}
+    .hand-type-l{animation:handType .45s ease-in-out infinite alternate;transform-origin:1200px 640px}
+    .hand-type-r{animation:handType .45s ease-in-out infinite alternate-reverse;transform-origin:1320px 640px}
+    @keyframes handType{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+    .screen-glow{animation:screenGlow 2.5s ease-in-out infinite alternate}
+    @keyframes screenGlow{from{opacity:.08}to{opacity:.18}}
+    /* scene 2 */
+    .product-select{animation:selectPulse 2.2s ease-in-out infinite}
+    @keyframes selectPulse{0%,100%{filter:drop-shadow(0 0 0 rgba(95,214,164,0))}50%{filter:drop-shadow(0 0 12px rgba(95,214,164,.45))}}
+    .click-ring{animation:clickRing 2.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+    @keyframes clickRing{0%,40%{opacity:0;transform:scale(.6)}55%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.8)}}
+    /* scene 3 */
+    .notif-pop{animation:notifPop 2.6s ease-out infinite;transform-origin:center}
+    @keyframes notifPop{0%{opacity:0;transform:translateY(25px) scale(.96)}18%{opacity:1;transform:translateY(0) scale(1)}75%{opacity:1}100%{opacity:.95}}
+    .order-row{animation:orderRow 2.6s ease-in-out infinite}
+    .order-row.r2{animation-delay:.25s}.order-row.r3{animation-delay:.5s}
+    @keyframes orderRow{0%,100%{opacity:.55}40%{opacity:1}}
+    /* scene 4: truck fixed, delegate moves */
+    .delegate-walk{animation:delegateWalk 4s ease-in-out infinite}
+    @keyframes delegateWalk{
+      0%{transform:translate(0,0)}
+      20%{transform:translate(260px,-10px)}
+      30%{transform:translate(260px,-10px)}
+      45%{transform:translate(0,0)}
+      55%{transform:translate(0,0)}
+      75%{transform:translate(260px,-10px)}
+      85%{transform:translate(260px,-10px)}
+      100%{transform:translate(0,0)}
+    }
+    .box-carry{animation:boxCarry 4s ease-in-out infinite}
+    @keyframes boxCarry{
+      0%,5%{opacity:1} 28%{opacity:1} 32%{opacity:0} 50%{opacity:0} 55%{opacity:1} 78%{opacity:1} 82%{opacity:0} 100%{opacity:0}
+    }
+    .box-pile-1{animation:pile1 4s ease-in-out infinite}
+    @keyframes pile1{0%,5%{opacity:1} 10%{opacity:0} 90%{opacity:0} 100%{opacity:1}}
+    .box-pile-2{animation:pile2 4s ease-in-out infinite}
+    @keyframes pile2{0%,50%{opacity:1} 58%{opacity:0} 95%{opacity:0} 100%{opacity:1}}
+    .box-truck-1{animation:truckBox1 4s ease-in-out infinite}
+    @keyframes truckBox1{0%,30%{opacity:0} 35%,100%{opacity:1}}
+    .box-truck-2{animation:truckBox2 4s ease-in-out infinite}
+    @keyframes truckBox2{0%,80%{opacity:0} 85%,100%{opacity:1}}
+    /* scene 5 */
+    .route-line{stroke-dashoffset:180;animation:drawRoute 2.8s ease forwards}
+    .route-line.r2{animation-delay:.1s}.route-line.r3{animation-delay:.2s}.route-line.r4{animation-delay:.3s}.route-line.r5{animation-delay:.4s}.route-line.r6{animation-delay:.5s}.route-line.r7{animation-delay:.6s}.route-line.r8{animation-delay:.7s}.route-line.r9{animation-delay:.8s}.route-line.r10{animation-delay:.9s}.route-line.r11{animation-delay:1s}.route-line.r12{animation-delay:1.1s}
+    @keyframes drawRoute{to{stroke-dashoffset:0}}
+    .dest{opacity:0;animation:destPop .45s ease forwards}
+    .dest.d1{animation-delay:.25s}.dest.d2{animation-delay:.35s}.dest.d3{animation-delay:.45s}.dest.d4{animation-delay:.55s}.dest.d5{animation-delay:.65s}.dest.d6{animation-delay:.75s}.dest.d7{animation-delay:.85s}.dest.d8{animation-delay:.95s}.dest.d9{animation-delay:1.05s}.dest.d10{animation-delay:1.15s}.dest.d11{animation-delay:1.25s}.dest.d12{animation-delay:1.35s}.dest.d13{animation-delay:1.45s}.dest.d14{animation-delay:1.55s}
+    @keyframes destPop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+    .pulse-origin{animation:pulseOrigin 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
+    @keyframes pulseOrigin{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.8);opacity:0}}
+    /* scene 6 */
+    .deliver-box{animation:deliverBox 3s ease-in-out infinite}
+    @keyframes deliverBox{0%,100%{transform:translateX(0) translateY(0)}40%{transform:translateX(45px) translateY(-6px)}60%{transform:translateX(45px) translateY(-6px)}}
+    .receive-arm{animation:receiveArm 3s ease-in-out infinite}
+    @keyframes receiveArm{0%,35%{transform:translateX(0)}50%,70%{transform:translateX(-10px)}100%{transform:translateX(0)}}
+    .animal-bob{animation:animalBob 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom}
+    .animal-bob.b2{animation-delay:.4s}.animal-bob.b3{animation-delay:.8s}
+    @keyframes animalBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:24px;overflow:hidden}
+    .svc{padding:38px 32px;background:rgba(255,255,255,.02);border-left:1px solid var(--line);min-height:240px;transition:.3s}
+    .svc:last-child{border-left:none}.svc:hover{background:rgba(255,255,255,.05)}
+    .svc-num{font-family:'Changa',sans-serif;color:var(--green);font-weight:800;font-size:15px;margin-bottom:34px;display:block}
+    .svc h3{margin:0 0 12px;font-family:'Changa',sans-serif;font-size:30px;line-height:1.2}
+    .svc p{margin:0;color:#aebfbb;line-height:2;font-size:16px}
+
+    .products{background:#0d1816}
+    .products.with-video,.services.with-video,.about.with-video,#contact.with-video{background:#0a1413}
+    .products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .p-card{background:var(--bg);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.25s;min-height:132px;display:flex}
+    .p-card:hover{transform:translateY(-4px);border-color:rgba(95,214,164,.35);background:#101a19}
+    .p-media{display:none !important}
+    .p-body{padding:24px 22px;display:flex;flex-direction:column;justify-content:center;gap:10px;width:100%}
+    .p-cat{color:#8fb7a8;font-size:12px;font-weight:800;display:block;letter-spacing:.5px}
+    .p-body h3{margin:0;font-family:'Changa',sans-serif;font-size:28px;line-height:1.25;color:#f4fbf8}
+    .p-body p{display:none}
+    .p-price{display:none}
+    .p-card .add-cart-btn{display:none !important}
+    .p-arrow{margin-top:8px;color:var(--green);font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+    .p-arrow::after{content:'←';font-size:16px;transition:transform .2s}
+    .p-card:hover .p-arrow::after{transform:translateX(-4px)}
+
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    .c-card{background:#111d1b;border:1px solid var(--line);border-radius:24px;padding:34px}
+    .c-card h3{margin:0 0 22px;font-family:'Changa',sans-serif;font-size:32px}
+    .c-row{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+    .c-row:last-child{border-bottom:none;padding-bottom:0}
+    .c-ic{width:44px;height:44px;min-width:44px;border-radius:12px;background:rgba(95,214,164,.1);color:var(--green);display:grid;place-items:center;font-family:'Changa',sans-serif;font-weight:800}
+    .c-row h4{margin:0 0 4px;font-family:'Changa',sans-serif;font-size:18px}
+    .c-row p,.c-row a{margin:0;color:#aebfbb;line-height:1.9}
+    .branch{padding:20px 0;border-bottom:1px solid var(--line)}.branch:last-child{border-bottom:none;padding-bottom:0}
+    .branch .bl{color:var(--green);font-size:13px;font-weight:800;margin-bottom:6px}
+    .branch h4{margin:0 0 6px;font-family:'Changa',sans-serif;font-size:24px}
+    .branch p{margin:0;color:#aebfbb;line-height:1.9}
+
+    footer{padding:28px 0 40px;border-top:1px solid var(--line);color:#8fa19d}
+    .foot{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+    .foot-brand img{height:54px;width:auto;display:block;border-radius:8px}
+    .pay-methods{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+    .pay-badge{display:inline-flex;align-items:center;justify-content:center;padding:0;border:none;background:transparent}
+    .pay-badge svg{display:block;height:28px;width:auto}
+    .socials{display:flex;gap:12px;align-items:center}
+    .social{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#fff;transition:.2s}
+    .social:hover{transform:translateY(-2px);background:rgba(255,255,255,.1)}
+    .social svg{width:22px;height:22px;display:block;fill:currentColor}
+    .social.wa{color:#5fd6a4}.social.fb{color:#8ab4ff}.social.loc{color:#f2c46d;cursor:pointer;font-family:'Cairo',sans-serif}
+    button.social{appearance:none;-webkit-appearance:none}
+
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease, transform .8s ease}
+    .reveal.show{opacity:1;transform:translateY(0)}
+    .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+    @media (max-width:1100px){.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}.hero h1{font-size:62px}.products-grid{grid-template-columns:repeat(2,1fr)}.hero-side{justify-self:start;display:flex;gap:20px;flex-wrap:wrap}.hero-stat{border-right:none;border-top:2px solid rgba(95,214,164,.35);padding:12px 0 0 18px}}
+    @media (max-width:700px){.nav-links{display:none}.brand img{height:52px}.hero h1{font-size:46px}.sec-title{font-size:38px}.services-grid,.products-grid,.steps-bar{grid-template-columns:1fr}.svc{border-left:none;border-bottom:1px solid var(--line)}.svc:last-child{border-bottom:none}.about-img{height:380px}.motion-stage{aspect-ratio:4/5}.scene-caption h4{font-size:18px}.step-btn{border-left:none;border-bottom:1px solid rgba(255,255,255,.06)}}
+
+    /* cart */
+    .nav-actions{display:flex;align-items:center;gap:12px}
+    .cart-btn{position:relative;width:48px;height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+    .cart-btn:hover{background:rgba(255,255,255,.1)}
+    .cart-btn svg{width:22px;height:22px;display:block}
+    .cart-count{position:absolute;top:-7px;left:-7px;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:var(--green);color:#07261d;font-size:12px;font-weight:800;display:grid;place-items:center;line-height:1}
+    .cart-count.hidden{display:none}
+    .cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.25s;z-index:120}
+    .cart-overlay.open{opacity:1;pointer-events:auto}
+    .cart-drawer{position:fixed;top:0;left:0;bottom:0;width:min(420px,92vw);background:#0f1b19;border-right:1px solid var(--line);transform:translateX(-105%);transition:.28s ease;z-index:130;display:flex;flex-direction:column}
+    .cart-drawer.open{transform:translateX(0)}
+    .cart-head{padding:22px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .cart-head h3{margin:0;font-family:'Changa',sans-serif;font-size:28px}
+    .cart-close{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:24px;cursor:pointer}
+    .cart-items{padding:10px 16px;overflow:auto;flex:1}
+    .cart-empty{padding:40px 10px;text-align:center;color:#9fb2ae;line-height:1.9}
+    .cart-item{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+    .cart-item img{width:72px;height:72px;object-fit:cover;border-radius:12px;background:#1a2826}
+    .cart-item h4{margin:0 0 4px;font-size:16px;font-family:'Changa',sans-serif}
+    .cart-item p{margin:0;color:#9fb2ae;font-size:13px}
+    .cart-qty{display:flex;align-items:center;gap:8px;margin-top:8px}
+    .qty-btn{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:#162422;color:var(--ink);cursor:pointer;font-size:16px;line-height:1}
+    .cart-remove{background:none;border:none;color:#9fb2ae;cursor:pointer;font-size:13px;padding:6px}
+    .cart-remove:hover{color:#fff}
+    .cart-foot{padding:18px 20px;border-top:1px solid var(--line);background:#0c1716}
+    .cart-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:18px}
+    .cart-total strong{font-family:'Changa',sans-serif;font-size:24px;color:var(--green)}
+    .cart-actions{display:grid;gap:10px}
+    .btn-block{width:100%}
+    .btn-whats{background:#1f8f6a;color:#fff}
+    .btn-whats:hover{background:#27a178}
+    .add-cart-btn{margin-top:12px;width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(95,214,164,.28);background:rgba(95,214,164,.1);color:var(--green);font-family:'Cairo',sans-serif;font-size:14px;font-weight:800;cursor:pointer;transition:.2s}
+    .add-cart-btn:hover{background:var(--green);color:#07261d}
+    .add-cart-btn.added{background:var(--green);color:#07261d}
+    .p-price{margin-top:8px;color:#dceceb;font-weight:800;font-size:15px}
+    .products-tools{margin:0 0 24px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+    .search-wrap{flex:1;min-width:260px;position:relative}
+    .search-wrap input{width:100%;padding:16px 18px 16px 46px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:#111d1b;color:var(--ink);font-family:'Cairo',sans-serif;font-size:16px;outline:none}
+    .search-wrap input::placeholder{color:#8fa19d}
+    .search-wrap input:focus{border-color:rgba(95,214,164,.45)}
+    .search-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#8fa19d}
+    .search-count{color:#9fb2ae;font-size:14px}
+    .no-results{display:none;padding:26px;border:1px dashed rgba(255,255,255,.16);border-radius:16px;color:#b8c9c5;text-align:center;margin-top:10px}
+    .product-gallery{position:relative;cursor:pointer}
+    .product-gallery .gallery-main{width:100%;height:100%;object-fit:contain;display:block;background:#111d1b}
+    .gal-nav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.35);color:#fff;font-size:24px;line-height:1;cursor:pointer;z-index:2}
+    .gal-prev{right:10px}.gal-next{left:10px}
+    .gal-dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:2}
+    .gal-dots span{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.45)}
+    .gal-dots span.active{background:var(--green)}
+    .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.86);display:none;align-items:center;justify-content:center;padding:24px;z-index:160}
+    .lightbox.open{display:flex}
+    .lightbox img{max-width:min(1000px,92vw);max-height:82vh;object-fit:contain;border-radius:14px;background:#111}
+    .lb-close{position:absolute;top:18px;left:18px;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:#111;color:#fff;font-size:26px;cursor:pointer}
+    .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:#111;color:#fff;font-size:30px;cursor:pointer}
+    .lb-prev{right:18px}.lb-next{left:18px}
+    .p-card{cursor:pointer}
+    .p-card .add-cart-btn{cursor:pointer}
+    .product-modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:24px;z-index:150}
+    .product-modal.open{display:flex}
+    .product-modal-card{width:min(1100px,96vw);max-height:92vh;overflow:auto;background:#101b19;border:1px solid var(--line);border-radius:24px;display:grid;grid-template-columns:1.1fr .9fr;position:relative}
+    .pm-close{position:absolute;top:14px;left:14px;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:#162422;color:#fff;font-size:24px;cursor:pointer;z-index:3}
+    .pm-media{background:#0b1413;padding:18px}
+    .pm-main{width:100%;aspect-ratio:4/4.5;object-fit:contain;border-radius:16px;display:block;background:#111d1b}
+    .pm-thumbs{display:flex;gap:10px;margin-top:12px;overflow:auto;padding-bottom:4px}
+    .pm-thumbs img{width:74px;height:74px;object-fit:cover;border-radius:10px;cursor:pointer;opacity:.55;border:2px solid transparent;flex:0 0 auto}
+    .pm-thumbs img.active{opacity:1;border-color:var(--green)}
+    .pm-body{padding:34px 28px}
+    .pm-cat{color:var(--green);font-weight:800;font-size:13px;display:block;margin-bottom:8px}
+    .pm-body h2{margin:0 0 14px;font-family:'Changa',sans-serif;font-size:40px;line-height:1.2}
+    .pm-price{font-size:22px;font-weight:800;color:#eaf5f2;margin-bottom:18px}
+    .pm-desc{color:#b8c9c5;line-height:2;margin:0 0 24px;white-space:pre-line}
+    .pm-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .pm-actions .btn{min-width:160px}
+    .share-btn{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid rgba(255,255,255,.14)}
+    .share-btn:hover{background:rgba(255,255,255,.12)}
+    @media (max-width:900px){.product-modal-card{grid-template-columns:1fr}.pm-body{padding:24px 20px}.pm-body h2{font-size:32px}}
+    @media (max-width:700px){.cart-btn{width:44px;height:44px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Multi Vet"><img src="logo.png" alt="Multi Vet Logo"></a>
+      <nav class="nav-links">
+        <a href="#about">من نحن</a>
+        <a href="#story">كيف نعمل</a>
+        <a href="#products">المنتجات</a>
+        <a href="#contact">تواصل معنا</a>
+        <a href="track.html">تتبع طلبك</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="cart-btn" id="cartBtn" aria-label="السلة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.1 10.2a1 1 0 0 0 1 .8h8.7a1 1 0 0 0 1-.7L20 7H7"/></svg>
+          <span class="cart-count hidden" id="cartCount">0</span>
+        </button>
+        <a class="btn btn-primary" href="https://wa.me/201004898046" target="_blank" rel="noopener">اتصل الآن</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <video class="bgvid" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1500595046743-cd271d694d30?q=80&w=1920&auto=format&fit=crop">
+      <source src="vid-cows.mp4" type="video/mp4">
+    </video>
+    <div class="shade"></div>
+    <div class="container hero-grid">
+      <div class="reveal show">
+        <div class="kicker"><span class="dot"></span>مالتي فيت — دسوق، كفر الشيخ</div>
+        <h1>MULTI VET<span>قوة الصحة البيطرية</span></h1>
+        <p>أدوية ومستحضرات بيطرية موثوقة للماشية والدواجن. خبرة حقيقية، توفر سريع، وثقة تبنيها النتائج.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">اطلب الآن</a>
+          <a class="btn btn-ghost" href="#story">شاهد كيف نصل إليك</a>
+        </div>
+      </div>
+      <div class="hero-side reveal show d1">
+        <div class="hero-stat"><strong>د. إبراهيم أبو عطية</strong><span>إدارة الشركة</span></div>
+        <div class="hero-stat"><strong>فرعان</strong><span>دسوق — الشباسية</span></div>
+        <a class="hero-stat" href="https://wa.me/201004898046" target="_blank" rel="noopener" style="display:block"><strong>01004898046</strong><span>تواصل واتساب</span></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker">
+    <div class="ticker-track">
+      <span><i>+</i> MULTI VET</span><span><i>+</i> أدوية بيطرية</span><span><i>+</i> صحة الماشية</span><span><i>+</i> رعاية الدواجن</span><span><i>+</i> توصيل سريع</span><span><i>+</i> دسوق - كفر الشيخ</span>
+      <span><i>+</i> MULTI VET</span><span><i>+</i> أدوية بيطرية</span><span><i>+</i> صحة الماشية</span><span><i>+</i> رعاية الدواجن</span><span><i>+</i> توصيل سريع</span><span><i>+</i> دسوق - كفر الشيخ</span>
+    </div>
+  </div>
+
+  <div class="video-strip">
+    <video class="sec-video" autoplay muted loop playsinline><source src="vid-animal2.mp4" type="video/mp4"></video>
+    <div class="sec-shade shade-side"></div>
+    <div class="video-strip-inner reveal"><div class="sec-label">حيواناتنا</div><h3>نهتم بصحة كل حيوان</h3><p>من الدواجن إلى الماشية — رعاية وأدوية موثوقة.</p></div>
+  </div>
+
+  <section class="about with-video" id="about">
+    <video class="sec-video" autoplay muted loop playsinline>
+      <source src="vid-chickens.mp4" type="video/mp4">
+    </video>
+    <div class="sec-shade shade-dark"></div>
+    <div class="container about-grid">
+      <div class="about-img reveal">
+        <img src="https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?q=80&w=1200&auto=format&fit=crop" alt="رعاية بيطرية">
+        <div class="tag"><strong>Multi Vet</strong><span>خبرة تثق بها في كل جرعة</span></div>
+      </div>
+      <div class="reveal d1">
+        <div class="sec-label">من نحن</div>
+        <h2 class="sec-title">لسنا مجرد شركة أدوية<br>نحن شريك نجاحك</h2>
+        <p class="sec-desc">مالتي فيت للأدوية البيطرية، بإدارة الدكتور إبراهيم أبو عطية. نوفر منتجات فعالة ونصل إليك أينما كنت.</p>
+        <div class="points">
+          <div class="point"><div class="point-n">01</div><div><h4>منتجات مختارة</h4><p>أدوية ومكملات بيطرية بجودة وفعالية حقيقية.</p></div></div>
+          <div class="point"><div class="point-n">02</div><div><h4>وصول سريع</h4><p>من الطلب حتى باب المزرعة أو المكتب — بسرعة واهتمام.</p></div></div>
+          <div class="point"><div class="point-n">03</div><div><h4>ثقة والتزام</h4><p>علاقة طويلة المدى مبنية على الصدق والنتيجة.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="video-strip">
+    <video class="sec-video" autoplay muted loop playsinline><source src="vid-cows.mp4" type="video/mp4"></video>
+    <div class="sec-shade shade-green"></div>
+    <div class="video-strip-inner reveal"><div class="sec-label">الماشية</div><h3>رعاية صحة القطيع</h3><p>اهتمام بصحة المواشي من الوقاية حتى العلاج.</p></div>
+  </div>
+
+            <section class="motion" id="story">
+    <div class="container">
+      <div class="sec-head row">
+        <div class="reveal">
+          <div class="sec-label">من الطلب حتى التسليم</div>
+          <h2 class="sec-title">رحلة الطلب<br>مع Multi Vet</h2>
+        </div>
+        <p class="sec-desc reveal d1">من البحث عن المنتج وحتى التسليم للمكتب أو المزرعة — في مشاهد واضحة.</p>
+      </div>
+
+      <div class="motion-wrap reveal">
+        <div class="motion-stage mgfx" id="motionStage">
+
+          <!-- Scene 1: man searches and types company name in browser -->
+          <div class="scene active" data-scene="0">
+            <div class="scene-bg">
+              <svg viewBox="0 0 1600 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <linearGradient id="s1bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1a2a34"/><stop offset="100%" stop-color="#101a20"/></linearGradient>
+                  <linearGradient id="s1desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a4f3d"/><stop offset="100%" stop-color="#3f2e24"/></linearGradient>
+                  <clipPath id="typeClip"><rect x="0" y="0" width="0" height="40" class="type-mask"/></clipPath>
+                </defs>
+                <rect width="1600" height="800" fill="url(#s1bg)"/>
+                <!-- office wall -->
+                <rect x="0" y="0" width="1600" height="590" fill="#20313a"/>
+                <rect x="0" y="520" width="1600" height="90" fill="#263a43"/>
+                <!-- wall sign -->
+                <rect x="640" y="70" width="320" height="110" rx="14" fill="#162b28" stroke="#5fae92" stroke-width="2.5"/>
+                <text x="800" y="118" font-family="Changa,sans-serif" font-size="34" font-weight="800" fill="#7ee0b4" text-anchor="middle">Multi Vet</text>
+                <text x="800" y="152" font-family="Cairo,sans-serif" font-size="15" fill="#c6ddd6" text-anchor="middle">مكتب بيطري</text>
+
+                <!-- shelves with medicines + company logo -->
+                <g transform="translate(120,120)">
+                  <rect x="0" y="0" width="320" height="360" rx="10" fill="#2a3a42" stroke="#5b6f79" stroke-width="2"/>
+                  <rect x="20" y="70" width="280" height="10" rx="3" fill="#8a7662"/>
+                  <rect x="20" y="150" width="280" height="10" rx="3" fill="#8a7662"/>
+                  <rect x="20" y="230" width="280" height="10" rx="3" fill="#8a7662"/>
+                  <rect x="20" y="310" width="280" height="10" rx="3" fill="#8a7662"/>
+                  <!-- top shelf medicines with Multi Vet labels -->
+                  <g>
+                    <rect x="35" y="28" width="38" height="42" rx="5" fill="#f2f6f5"/><rect x="35" y="50" width="38" height="20" rx="0 0 5 5" fill="#2f9a78"/><text x="54" y="64" font-family="Cairo,sans-serif" font-size="7" font-weight="700" fill="#fff" text-anchor="middle">Multi Vet</text>
+                    <rect x="82" y="22" width="30" height="48" rx="5" fill="#f4efe6"/><rect x="82" y="48" width="30" height="22" rx="0 0 5 5" fill="#5a8fca"/><text x="97" y="62" font-family="Cairo,sans-serif" font-size="6.5" font-weight="700" fill="#fff" text-anchor="middle">MV</text>
+                    <rect x="120" y="30" width="48" height="40" rx="6" fill="#fff6dd"/><rect x="120" y="52" width="48" height="18" rx="0 0 6 6" fill="#d89a4a"/><text x="144" y="64" font-family="Cairo,sans-serif" font-size="7" font-weight="700" fill="#fff" text-anchor="middle">Multi Vet</text>
+                    <rect x="176" y="24" width="34" height="46" rx="5" fill="#eef8f4"/><rect x="176" y="48" width="34" height="22" rx="0 0 5 5" fill="#4f8f7b"/><text x="193" y="62" font-family="Cairo,sans-serif" font-size="6.5" font-weight="700" fill="#fff" text-anchor="middle">MV</text>
+                    <rect x="220" y="32" width="60" height="38" rx="6" fill="#f8f1ea"/><rect x="220" y="52" width="60" height="18" rx="0 0 6 6" fill="#c96b5a"/><text x="250" y="64" font-family="Cairo,sans-serif" font-size="7" font-weight="700" fill="#fff" text-anchor="middle">Multi Vet</text>
+                  </g>
+                  <!-- second shelf -->
+                  <g>
+                    <rect x="35" y="110" width="44" height="40" rx="6" fill="#f4f8fb"/><rect x="35" y="132" width="44" height="18" rx="0 0 6 6" fill="#6aa7d8"/><text x="57" y="144" font-family="Cairo,sans-serif" font-size="7" font-weight="700" fill="#fff" text-anchor="middle">Multi Vet</text>
+                    <rect x="88" y="104" width="28" height="46" rx="5" fill="#f7f3e8"/><rect x="88" y="130" width="28" height="20" rx="0 0 5 5" fill="#8a74c8"/><text x="102" y="143" font-family="Cairo,sans-serif" font-size="6.5" font-weight="700" fill="#fff" text-anchor="middle">MV</text>
+                    <rect x="124" y="108" width="56" height="42" rx="6" fill="#eef8f1"/><rect x="124" y="132" width="56" height="18" rx="0 0 6 6" fill="#2f9a78"/><text x="152" y="144" font-family="Cairo,sans-serif" font-size="7" font-weight="700" fill="#fff" text-anchor="middle">Multi Vet</text>
+                    <rect x="188" y="112" width="36" height="38" rx="5" fill="#fff3ea"/><rect x="188" y="132" width="36" height="18" rx="0 0 5 5" fill="#d08a5a"/><text x="206" y="144" font-family="Cairo,sans-serif" font-size="6.5" font-weight="700" fill="#fff" text-anchor="middle">MV</text>
+                    <rect x="232" y="106" width="52" height="44" rx="6" fill="#f3f7f8"/><rect x="232" y="132" width="52" height="18" rx="0 0 6 6" fill="#4f8f7b"/><text x="258" y="144" font-family="Cairo,sans-serif" font-size="7" font-weight="700" fill="#fff" text-anchor="middle">Multi Vet</text>
+                  </g>
+                  <!-- third shelf -->
+                  <g>
+                    <rect x="38" y="190" width="34" height="40" rx="5" fill="#f5efe8"/><rect x="38" y="212" width="34" height="18" rx="0 0 5 5" fill="#c96b5a"/><text x="55" y="224" font-family="Cairo,sans-serif" font-size="6.5" font-weight="700" fill="#fff" text-anchor="middle">MV</text>
+                    <rect x="80" y="186" width="52" height="44" rx="6" fill="#eef7f4"/><rect x="80" y="212" width="52" height="18" rx="0 0 6 6" fill="#2f9a78"/><text x="106" y="224" font-family="Cairo,sans-serif" font-size="7" font-weight="700" fill="#fff" text-anchor="middle">Multi Vet</text>
+                    <rect x="140" y="192" width="30" height="38" rx="5" fill="#f5f5fb"/><rect x="140" y="212" width="30" height="18" rx="0 0 5 5" fill="#6a8fc8"/><text x="155" y="224" font-family="Cairo,sans-serif" font-size="6.5" font-weight="700" fill="#fff" text-anchor="middle">MV</text>
+                    <rect x="178" y="188" width="46" height="42" rx="6" fill="#fff8e8"/><rect x="178" y="212" width="46" height="18" rx="0 0 6 6" fill="#d89a4a"/><text x="201" y="224" font-family="Cairo,sans-serif" font-size="7" font-weight="700" fill="#fff" text-anchor="middle">Multi Vet</text>
+                    <rect x="232" y="190" width="52" height="40" rx="6" fill="#f0f6f4"/><rect x="232" y="212" width="52" height="18" rx="0 0 6 6" fill="#5a8fca"/><text x="258" y="224" font-family="Cairo,sans-serif" font-size="7" font-weight="700" fill="#fff" text-anchor="middle">Multi Vet</text>
+                  </g>
+                  <!-- bottom shelf boxes -->
+                  <g>
+                    <rect x="40" y="272" width="70" height="38" rx="6" fill="#f0e2bf" stroke="#d0b97a"/><text x="75" y="296" font-family="Cairo,sans-serif" font-size="9" font-weight="700" fill="#6a5730" text-anchor="middle">Multi Vet</text>
+                    <rect x="120" y="268" width="62" height="42" rx="6" fill="#e6f2ec" stroke="#9bc9b6"/><text x="151" y="294" font-family="Cairo,sans-serif" font-size="9" font-weight="700" fill="#2f6f5a" text-anchor="middle">Multi Vet</text>
+                    <rect x="192" y="272" width="88" height="38" rx="6" fill="#f4e6d8" stroke="#d8bea0"/><text x="236" y="296" font-family="Cairo,sans-serif" font-size="9" font-weight="700" fill="#7a5438" text-anchor="middle">Multi Vet</text>
+                  </g>
+                </g>
+
+                <!-- desk -->
+                <rect x="0" y="600" width="1600" height="200" fill="url(#s1desk)"/>
+                <rect x="0" y="585" width="1600" height="30" rx="2" fill="#7a5a45"/>
+
+                <!-- laptop -->
+                <rect x="520" y="210" width="560" height="350" rx="16" fill="#1b2630" stroke="#6a7c8a" stroke-width="4"/>
+                <rect x="540" y="230" width="520" height="300" rx="6" fill="#f5f8fb"/>
+                <!-- browser top -->
+                <rect x="540" y="230" width="520" height="44" rx="6" fill="#e7edf2"/>
+                <circle cx="562" cy="252" r="6" fill="#ff7b72"/><circle cx="582" cy="252" r="6" fill="#ffcc5c"/><circle cx="602" cy="252" r="6" fill="#57d38c"/>
+                <rect x="640" y="239" width="390" height="26" rx="13" fill="#fff" stroke="#d3dde5"/>
+                <text x="660" y="257" font-family="Cairo,sans-serif" font-size="12" fill="#7a8a96">https://www.google.com</text>
+                <!-- page -->
+                <text x="800" y="350" font-family="Changa,sans-serif" font-size="40" font-weight="800" fill="#2a6f5a" text-anchor="middle">Google</text>
+                <text x="800" y="382" font-family="Cairo,sans-serif" font-size="14" fill="#7b8c89" text-anchor="middle">اكتب اسم الشركة في المتصفح</text>
+                <!-- search box -->
+                <rect x="610" y="405" width="380" height="52" rx="26" fill="#fff" stroke="#c9d9d3" stroke-width="2"/>
+                <g clip-path="url(#typeClip)" transform="translate(700,438)">
+                  <text x="0" y="0" font-family="Cairo,sans-serif" font-size="24" font-weight="700" fill="#1f3a33">Multi Vet</text>
+                </g>
+                <rect class="caret" x="700" y="416" width="2" height="28" rx="1" fill="#1f8f6a"/>
+                <circle cx="644" cy="431" r="11" fill="none" stroke="#8aa39a" stroke-width="2"/>
+                <line x1="652" y1="439" x2="660" y2="447" stroke="#8aa39a" stroke-width="2" stroke-linecap="round"/>
+                <!-- laptop base -->
+                <path d="M470 560 L1130 560 L1175 600 L425 600 Z" fill="#c9d2da"/>
+                <rect x="760" y="570" width="80" height="8" rx="4" fill="#aeb8c2"/>
+
+                <!-- keyboard -->
+                <rect x="620" y="620" width="360" height="70" rx="8" fill="#2a3440" stroke="#4a5a68" stroke-width="2"/>
+                <g fill="#3d4c5a">
+                  <rect x="635" y="630" width="28" height="14" rx="3"/><rect x="668" y="630" width="28" height="14" rx="3"/><rect x="701" y="630" width="28" height="14" rx="3"/><rect x="734" y="630" width="28" height="14" rx="3"/><rect x="767" y="630" width="28" height="14" rx="3"/><rect x="800" y="630" width="28" height="14" rx="3"/><rect x="833" y="630" width="28" height="14" rx="3"/><rect x="866" y="630" width="28" height="14" rx="3"/><rect x="899" y="630" width="28" height="14" rx="3"/><rect x="932" y="630" width="28" height="14" rx="3"/>
+                  <rect x="645" y="650" width="28" height="14" rx="3"/><rect x="678" y="650" width="28" height="14" rx="3"/><rect x="711" y="650" width="28" height="14" rx="3"/><rect x="744" y="650" width="28" height="14" rx="3"/><rect x="777" y="650" width="28" height="14" rx="3"/><rect x="810" y="650" width="28" height="14" rx="3"/><rect x="843" y="650" width="28" height="14" rx="3"/><rect x="876" y="650" width="28" height="14" rx="3"/><rect x="909" y="650" width="28" height="14" rx="3"/>
+                  <rect x="700" y="670" width="200" height="14" rx="4"/>
+                </g>
+
+                <!-- office chair -->
+                <g>
+                  <rect x="1105" y="430" width="170" height="26" rx="10" fill="#1f2f3a"/>
+                  <rect x="1125" y="456" width="18" height="150" rx="6" fill="#6a7884"/>
+                  <rect x="1235" y="456" width="18" height="150" rx="6" fill="#6a7884"/>
+                  <path d="M1095 600 L1290 600 L1275 625 L1110 625 Z" fill="#2a3a45"/>
+                  <rect x="1185" y="520" width="14" height="85" rx="6" fill="#7a8894"/>
+                  <rect x="1145" y="602" width="95" height="14" rx="7" fill="#7a8894"/>
+                  <circle cx="1155" cy="625" r="12" fill="#2a2f35"/>
+                  <circle cx="1230" cy="625" r="12" fill="#2a2f35"/>
+                  <rect x="1090" y="300" width="26" height="160" rx="10" fill="#1f2f3a"/>
+                </g>
+
+                <!-- man sitting on chair and typing -->
+                <path d="M1110 330 C1110 292 1145 268 1192 268 C1242 268 1275 298 1275 345 L1278 470 L1105 470 Z" fill="#2f6f86"/>
+                <circle cx="1198" cy="242" r="46" fill="#e6cdb8"/>
+                <path d="M1153 235 C1153 201 1175 185 1203 185 C1236 185 1253 208 1249 243 C1236 231 1212 227 1188 233 C1173 237 1162 243 1153 250 Z" fill="#3a2d28"/>
+                <!-- arms typing -->
+                <g class="hand-type-l">
+                  <path d="M1125 392 C1075 455 1015 545 935 635" fill="none" stroke="#2f6f86" stroke-width="32" stroke-linecap="round"/>
+                  <path d="M935 635 C920 645 905 650 895 648" fill="none" stroke="#e6cdb8" stroke-width="19" stroke-linecap="round"/>
+                </g>
+                <g class="hand-type-r">
+                  <path d="M1255 398 C1210 462 1145 552 1070 640" fill="none" stroke="#347a92" stroke-width="32" stroke-linecap="round"/>
+                  <path d="M1070 640 C1055 648 1040 652 1030 650" fill="none" stroke="#e6cdb8" stroke-width="19" stroke-linecap="round"/>
+                </g>
+                <!-- legs seated -->
+                <path d="M1135 468 L1120 585 L1160 590 L1185 500" fill="#3a4a56"/>
+                <path d="M1235 468 L1255 585 L1215 590 L1190 500" fill="#3a4a56"/>
+
+                <!-- small label -->
+                <g transform="translate(1215,500)">
+                  <rect x="0" y="0" width="250" height="64" rx="14" fill="rgba(10,18,17,.72)" stroke="rgba(95,214,164,.25)"/>
+                  <text x="125" y="28" font-family="Cairo,sans-serif" font-size="14" fill="#b9d2cb" text-anchor="middle">العميل يكتب في المتصفح</text>
+                  <text x="125" y="52" font-family="Changa,sans-serif" font-size="22" font-weight="800" fill="#7ee0b4" text-anchor="middle">Multi Vet</text>
+                </g>
+              </svg>
+            </div>
+            <div class="scene-caption"><span>01</span><h4>العميل يبحث عن Multi Vet</h4></div>
+          </div>
+
+          <!-- Scene 2: select medicine - search names and search circle separated -->
+          <div class="scene" data-scene="1">
+            <div class="scene-bg">
+              <svg viewBox="0 0 1600 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <linearGradient id="s2bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#102a27"/><stop offset="100%" stop-color="#091614"/></linearGradient>
+                </defs>
+                <rect width="1600" height="800" fill="url(#s2bg)"/>
+                <circle cx="800" cy="400" r="450" fill="#5fd6a4" fill-opacity=".04"/>
+                <!-- laptop frame -->
+                <rect x="260" y="90" width="1080" height="590" rx="26" fill="#182225" stroke="#6a7c88" stroke-width="4"/>
+                <rect x="290" y="120" width="1020" height="520" rx="10" fill="#f6f9f8"/>
+                <!-- site header -->
+                <rect x="290" y="120" width="1020" height="64" rx="10" fill="#1f8f6a"/>
+                <rect x="290" y="172" width="1020" height="12" fill="#1f8f6a"/>
+                <text x="1220" y="162" font-family="Changa,sans-serif" font-size="30" font-weight="800" fill="#fff" text-anchor="end">MULTI VET</text>
+                <text x="360" y="160" font-family="Cairo,sans-serif" font-size="15" fill="#d8efe8" text-anchor="start">الرئيسية   المنتجات   تواصل معنا</text>
+
+                <!-- SEARCH AREA: clearly separated (text field RIGHT, search circle LEFT) -->
+                <!-- search input (names/text) -->
+                <g>
+                  <rect x="620" y="245" width="630" height="72" rx="16" fill="#fff" stroke="#b9d6cc" stroke-width="2.5"/>
+                  <text x="935" y="270" font-family="Cairo,sans-serif" font-size="13" font-weight="700" fill="#7a8f8a" text-anchor="middle">اسم الدواء</text>
+                  <text x="935" y="300" font-family="Cairo,sans-serif" font-size="24" font-weight="700" fill="#1f3a33" text-anchor="middle">مضاد طفيليات للماشية</text>
+                </g>
+                <!-- separate search circle/button on the LEFT with clear gap -->
+                <g>
+                  <circle cx="450" cy="281" r="48" fill="#1f8f6a"/>
+                  <circle cx="450" cy="270" r="11" fill="none" stroke="#fff" stroke-width="2.8"/>
+                  <line x1="458" y1="278" x2="469" y2="289" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
+                  <text x="450" y="305" font-family="Cairo,sans-serif" font-size="14" font-weight="800" fill="#ffffff" text-anchor="middle">بحث</text>
+                </g>
+                <!-- click hint -->
+                <circle class="click-ring" cx="450" cy="281" r="48" fill="none" stroke="#7ee0b4" stroke-width="2" opacity="0"/>
+
+                <!-- results -->
+                <text x="800" y="380" font-family="Cairo,sans-serif" font-size="15" font-weight="700" fill="#6b807c" text-anchor="middle">نتائج البحث</text>
+                <g>
+                  <rect x="340" y="395" width="910" height="72" rx="14" fill="#eef5f3" stroke="#d7e6e1"/>
+                  <text x="800" y="430" font-family="Cairo,sans-serif" font-size="21" font-weight="700" fill="#18312e" text-anchor="middle">فيتامينات وتقوية مناعة</text>
+                  <text x="800" y="452" font-family="Cairo,sans-serif" font-size="13" fill="#6b7f7b" text-anchor="middle">مكملات — للماشية والدواجن</text>
+                </g>
+                <g class="product-select">
+                  <rect x="340" y="478" width="910" height="78" rx="14" fill="#e7f6f0" stroke="#5fd6a4" stroke-width="2.5"/>
+                  <text x="800" y="513" font-family="Cairo,sans-serif" font-size="22" font-weight="800" fill="#18312e" text-anchor="middle">مضاد طفيليات للماشية</text>
+                  <text x="800" y="537" font-family="Cairo,sans-serif" font-size="13" fill="#56726d" text-anchor="middle">تم اختياره — جاهز للإضافة للطلب</text>
+                  <rect x="370" y="498" width="120" height="40" rx="10" fill="#17312d"/>
+                  <text x="430" y="524" font-family="Cairo,sans-serif" font-size="16" font-weight="700" fill="#7ee0b4" text-anchor="middle">تم الاختيار</text>
+                </g>
+                <g>
+                  <rect x="340" y="567" width="910" height="58" rx="14" fill="#eef5f3" stroke="#d7e6e1"/>
+                  <text x="800" y="603" font-family="Cairo,sans-serif" font-size="20" font-weight="700" fill="#18312e" text-anchor="middle">مضاد حيوي واسع المدى</text>
+                  <text x="430" y="603" font-family="Cairo,sans-serif" font-size="14" fill="#7b8e8a" text-anchor="middle">عرض</text>
+                </g>
+                <!-- laptop base -->
+                <path d="M210 680 L1390 680 L1445 735 L155 735 Z" fill="#c9d2da"/>
+              </svg>
+            </div>
+            <div class="scene-caption"><span>02</span><h4>اختيار الدواء من الموقع</h4></div>
+          </div>
+
+          <!-- Scene 3: company receives order -->
+          <div class="scene" data-scene="2">
+            <div class="scene-bg">
+              <svg viewBox="0 0 1600 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <linearGradient id="s3bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1a2532"/><stop offset="100%" stop-color="#101820"/></linearGradient>
+                  <linearGradient id="s3wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#243244"/><stop offset="100%" stop-color="#1a2634"/></linearGradient>
+                </defs>
+                <rect width="1600" height="800" fill="url(#s3bg)"/>
+                <!-- office room -->
+                <rect x="80" y="90" width="1440" height="500" rx="10" fill="url(#s3wall)" stroke="#34485c" stroke-width="2"/>
+                <!-- window -->
+                <rect x="1180" y="140" width="260" height="180" rx="8" fill="#9fc2da" stroke="#7ea5bf" stroke-width="4"/>
+                <line x1="1310" y1="140" x2="1310" y2="320" stroke="#7ea5bf" stroke-width="4"/>
+                <line x1="1180" y1="230" x2="1440" y2="230" stroke="#7ea5bf" stroke-width="4"/>
+                <!-- wall logo plaque -->
+                <rect x="700" y="130" width="200" height="90" rx="12" fill="#162b28" stroke="#4f8f7b" stroke-width="2"/>
+                <text x="800" y="172" font-family="Changa,sans-serif" font-size="28" font-weight="800" fill="#7ee0b4" text-anchor="middle">Multi Vet</text>
+                <text x="800" y="200" font-family="Cairo,sans-serif" font-size="12" fill="#b8d4cb" text-anchor="middle">مكتب الطلبات</text>
+                <!-- clock -->
+                <circle cx="220" cy="180" r="38" fill="#f3f6f8" stroke="#8ea0ad" stroke-width="3"/>
+                <line x1="220" y1="180" x2="220" y2="155" stroke="#2b3a45" stroke-width="3" stroke-linecap="round"/>
+                <line x1="220" y1="180" x2="242" y2="188" stroke="#1f8f6a" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="220" cy="180" r="3" fill="#2b3a45"/>
+                <!-- shelves -->
+                <rect x="140" y="360" width="160" height="10" rx="3" fill="#6a5a4a"/>
+                <rect x="140" y="420" width="160" height="10" rx="3" fill="#6a5a4a"/>
+                <rect x="150" y="330" width="24" height="30" rx="3" fill="#3f8f7a"/><rect x="180" y="326" width="20" height="34" rx="3" fill="#d08a5a"/><rect x="206" y="332" width="26" height="28" rx="3" fill="#6a9ac8"/><rect x="238" y="328" width="22" height="32" rx="3" fill="#8a6ab0"/>
+                <rect x="150" y="390" width="22" height="30" rx="3" fill="#c86a5a"/><rect x="178" y="386" width="28" height="34" rx="3" fill="#4fa07a"/><rect x="212" y="392" width="20" height="28" rx="3" fill="#d8c06a"/>
+                <!-- desk -->
+                <rect x="80" y="560" width="1440" height="110" fill="#3a4654"/>
+                <rect x="80" y="545" width="1440" height="22" rx="2" fill="#4a5968"/>
+                <!-- left computer -->
+                <g transform="translate(350,280)">
+                  <rect x="0" y="0" width="320" height="210" rx="10" fill="#111a22" stroke="#5f7284" stroke-width="3"/>
+                  <rect x="16" y="16" width="288" height="160" rx="4" fill="#eef6f8"/>
+                  <rect x="16" y="16" width="288" height="38" rx="4" fill="#1f8f6a"/>
+                  <text x="160" y="41" font-family="Cairo,sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">طلب جديد #1042</text>
+                  <g class="order-row">
+                    <text x="160" y="86" font-family="Cairo,sans-serif" font-size="14" fill="#24343a" text-anchor="middle">العميل: مزرعة النور</text>
+                  </g>
+                  <g class="order-row r2">
+                    <text x="160" y="114" font-family="Cairo,sans-serif" font-size="14" fill="#24343a" text-anchor="middle">المنتج: مضاد طفيليات للماشية</text>
+                  </g>
+                  <g class="order-row r3">
+                    <text x="160" y="146" font-family="Cairo,sans-serif" font-size="14" fill="#1f8f6a" font-weight="700" text-anchor="middle">الحالة: جاري التجهيز</text>
+                  </g>
+                  <rect x="120" y="210" width="80" height="60" rx="4" fill="#8fa0ad"/>
+                  <rect x="90" y="264" width="140" height="14" rx="4" fill="#8fa0ad"/>
+                </g>
+                <!-- right computer -->
+                <g transform="translate(860,280)">
+                  <rect x="0" y="0" width="320" height="210" rx="10" fill="#111a22" stroke="#5f7284" stroke-width="3"/>
+                  <rect x="16" y="16" width="288" height="160" rx="4" fill="#eef6f8"/>
+                  <rect x="16" y="16" width="288" height="38" rx="4" fill="#2c7da0"/>
+                  <text x="160" y="41" font-family="Cairo,sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">لوحة متابعة الطلبات</text>
+                  <rect x="36" y="76" width="110" height="74" rx="10" fill="#e8f5ef"/>
+                  <text x="91" y="108" font-family="Changa,sans-serif" font-size="30" font-weight="800" fill="#1f8f6a" text-anchor="middle">24</text>
+                  <text x="91" y="132" font-family="Cairo,sans-serif" font-size="12" fill="#5f7a74" text-anchor="middle">طلب اليوم</text>
+                  <rect x="164" y="76" width="120" height="74" rx="10" fill="#fff3e6"/>
+                  <text x="224" y="108" font-family="Changa,sans-serif" font-size="30" font-weight="800" fill="#d08a2e" text-anchor="middle">7</text>
+                  <text x="224" y="132" font-family="Cairo,sans-serif" font-size="12" fill="#8a7660" text-anchor="middle">قيد التوصيل</text>
+                  <rect x="120" y="210" width="80" height="60" rx="4" fill="#8fa0ad"/>
+                  <rect x="90" y="264" width="140" height="14" rx="4" fill="#8fa0ad"/>
+                </g>
+                <!-- staff left -->
+                <g transform="translate(430,420)">
+                  <circle cx="40" cy="30" r="28" fill="#e8cfbb"/>
+                  <path d="M14 28 C14 10 28 2 42 2 C58 2 68 14 66 32 Z" fill="#3a2f2a"/>
+                  <rect x="12" y="56" width="58" height="90" rx="20" fill="#6b8fb0"/>
+                  <rect x="0" y="90" width="22" height="16" rx="6" fill="#e8cfbb"/>
+                  <rect x="58" y="90" width="22" height="16" rx="6" fill="#e8cfbb"/>
+                </g>
+                <!-- staff right -->
+                <g transform="translate(1070,420)">
+                  <circle cx="40" cy="30" r="28" fill="#dfc5ae"/>
+                  <path d="M14 28 C14 10 28 2 42 2 C58 2 68 14 66 32 Z" fill="#5a4638"/>
+                  <rect x="12" y="56" width="58" height="90" rx="20" fill="#7a9a74"/>
+                </g>
+                <!-- notification -->
+                <g class="notif-pop">
+                  <rect x="640" y="210" width="340" height="76" rx="18" fill="#17312d" stroke="#5fd6a4" stroke-width="2.5"/>
+                  <circle cx="684" cy="248" r="20" fill="#5fd6a4"/>
+                  <path d="M675 248l7 7 13-15" fill="none" stroke="#123" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <text x="830" y="245" font-family="Cairo,sans-serif" font-size="20" font-weight="800" fill="#eaf8f3" text-anchor="middle">تم استلام طلب جديد</text>
+                  <text x="830" y="268" font-family="Cairo,sans-serif" font-size="13" fill="#a9d8c8" text-anchor="middle">طلب #1042 — جاري التجهيز</text>
+                </g>
+              </svg>
+            </div>
+            <div class="scene-caption"><span>03</span><h4>الشركة تستقبل الطلب</h4></div>
+          </div>
+
+          <!-- Scene 4: truck stays fixed, delegate moves and loads goods -->
+          <div class="scene" data-scene="3">
+            <div class="scene-bg">
+              <svg viewBox="0 0 1600 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <linearGradient id="s4sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9fb2bf"/><stop offset="100%" stop-color="#8294a1"/></linearGradient>
+                  <linearGradient id="s4ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8a969f"/><stop offset="100%" stop-color="#707d86"/></linearGradient>
+                </defs>
+                <rect width="1600" height="800" fill="url(#s4sky)"/>
+                <!-- warehouse building -->
+                <rect x="0" y="120" width="700" height="430" fill="#8a969d"/>
+                <path d="M0 120 L120 55 L260 120 L400 55 L540 120 L660 65 L700 90 L700 120 Z" fill="#6a7780"/>
+                <!-- warehouse door/opening -->
+                <rect x="430" y="240" width="240" height="310" rx="4" fill="#3f4a52"/>
+                <rect x="440" y="250" width="220" height="290" fill="#2f3940"/>
+                <!-- sign on warehouse -->
+                <rect x="70" y="170" width="300" height="70" rx="8" fill="#f0f3f5"/>
+                <text x="220" y="205" font-family="Changa,sans-serif" font-size="28" font-weight="800" fill="#1f8f6a" text-anchor="middle">مخزن Multi Vet</text>
+                <text x="220" y="228" font-family="Cairo,sans-serif" font-size="13" fill="#6b7f7b" text-anchor="middle">تجهيز الطلبات</text>
+                <!-- ground -->
+                <rect x="0" y="550" width="1600" height="250" fill="url(#s4ground)"/>
+                <rect x="0" y="545" width="1600" height="10" fill="#9aa6af"/>
+
+                <!-- FIXED TRUCK (does not move) -->
+                <g transform="translate(980,300)">
+                  <!-- cargo box -->
+                  <rect x="170" y="50" width="400" height="210" rx="10" fill="#f2f5f6" stroke="#d3dadd" stroke-width="3"/>
+                  <rect x="180" y="60" width="380" height="190" rx="6" fill="#fbfcfd"/>
+                  <text x="370" y="145" font-family="Changa,sans-serif" font-size="44" font-weight="800" fill="#1f8f6a" text-anchor="middle">MULTI VET</text>
+                  <text x="370" y="178" font-family="Cairo,sans-serif" font-size="17" font-weight="700" fill="#6b7f7b" text-anchor="middle">أدوية بيطرية موثوقة</text>
+                  <!-- cargo opening at back -->
+                  <rect x="170" y="70" width="26" height="170" rx="2" fill="#dbe3e7"/>
+                  <!-- cabin -->
+                  <rect x="0" y="120" width="175" height="140" rx="12" fill="#2f8f72"/>
+                  <path d="M10 120 L120 120 L165 55 L58 55 Z" fill="#38a282"/>
+                  <rect x="90" y="68" width="60" height="52" rx="8" fill="#cfeaf5" stroke="#a9d3e3" stroke-width="2"/>
+                  <rect x="18" y="170" width="38" height="28" rx="5" fill="#f4d86a"/>
+                  <!-- wheels -->
+                  <circle cx="95" cy="275" r="46" fill="#2a2f33"/><circle cx="95" cy="275" r="24" fill="#8a949b"/><circle cx="95" cy="275" r="8" fill="#5f6a72"/>
+                  <circle cx="470" cy="275" r="46" fill="#2a2f33"/><circle cx="470" cy="275" r="24" fill="#8a949b"/><circle cx="470" cy="275" r="8" fill="#5f6a72"/>
+                  <!-- loaded boxes inside truck (appear) -->
+                  <g class="box-truck-1">
+                    <rect x="210" y="200" width="55" height="45" rx="4" fill="#d8bc7a" stroke="#b89a5a"/>
+                    <line x1="237" y1="200" x2="237" y2="245" stroke="#b89a5a" stroke-width="2"/>
+                  </g>
+                  <g class="box-truck-2">
+                    <rect x="275" y="200" width="55" height="45" rx="4" fill="#d2b36f" stroke="#b08f52"/>
+                    <line x1="302" y1="200" x2="302" y2="245" stroke="#b08f52" stroke-width="2"/>
+                  </g>
+                </g>
+
+                <!-- boxes pile at warehouse -->
+                <g>
+                  <g class="box-pile-1">
+                    <rect x="500" y="470" width="70" height="55" rx="5" fill="#d8bc7a" stroke="#b89a5a" stroke-width="2"/>
+                    <line x1="535" y1="470" x2="535" y2="525" stroke="#b89a5a" stroke-width="2"/>
+                    <line x1="500" y1="497" x2="570" y2="497" stroke="#b89a5a" stroke-width="2"/>
+                  </g>
+                  <g class="box-pile-2">
+                    <rect x="575" y="480" width="65" height="50" rx="5" fill="#d2b36f" stroke="#b08f52" stroke-width="2"/>
+                    <line x1="607" y1="480" x2="607" y2="530" stroke="#b08f52" stroke-width="2"/>
+                  </g>
+                  <rect x="530" y="420" width="60" height="48" rx="5" fill="#e0c98a" stroke="#c4a762" stroke-width="2"/>
+                  <line x1="560" y1="420" x2="560" y2="468" stroke="#c4a762" stroke-width="2"/>
+                </g>
+
+                <!-- delegate moving back and forth -->
+                <g class="delegate-walk">
+                  <g transform="translate(700,410)">
+                    <!-- person -->
+                    <circle cx="40" cy="30" r="24" fill="#e8cdb8"/>
+                    <path d="M18 28 C18 10 30 2 43 2 C58 2 66 14 64 32 Z" fill="#5a4638"/>
+                    <rect x="16" y="54" width="48" height="76" rx="16" fill="#2f7f95"/>
+                    <path d="M10 90 C-10 95 -20 105 -15 120" fill="none" stroke="#2f7f95" stroke-width="14" stroke-linecap="round"/>
+                    <path d="M64 88 C84 92 95 100 100 112" fill="none" stroke="#2f7f95" stroke-width="14" stroke-linecap="round"/>
+                    <rect x="6" y="126" width="20" height="55" rx="7" fill="#44545f"/>
+                    <rect x="52" y="126" width="20" height="55" rx="7" fill="#44545f"/>
+                    <rect x="20" y="176" width="26" height="10" rx="4" fill="#2f3a42"/>
+                    <rect x="58" y="176" width="26" height="10" rx="4" fill="#2f3a42"/>
+                    <!-- box carried by delegate -->
+                    <g class="box-carry">
+                      <rect x="55" y="62" width="62" height="48" rx="5" fill="#d8bc7a" stroke="#b89a5a" stroke-width="2"/>
+                      <line x1="86" y1="62" x2="86" y2="110" stroke="#b89a5a" stroke-width="2"/>
+                      <line x1="55" y1="86" x2="117" y2="86" stroke="#b89a5a" stroke-width="2"/>
+                      <text x="86" y="82" font-family="Cairo,sans-serif" font-size="9" font-weight="700" fill="#7a5d2a" text-anchor="middle">Multi Vet</text>
+                    </g>
+                  </g>
+                </g>
+
+                <!-- arrow labels -->
+                <g transform="translate(760,640)">
+                  <rect x="0" y="0" width="260" height="54" rx="12" fill="rgba(10,18,17,.6)" stroke="rgba(95,214,164,.2)"/>
+                  <text x="130" y="34" font-family="Cairo,sans-serif" font-size="18" font-weight="700" fill="#eaf5f2" text-anchor="middle">المندوب يحمّل البضاعة</text>
+                </g>
+                <!-- direction hint -->
+                <g opacity=".75">
+                  <path d="M760 560 L930 560" stroke="#f3f8f7" stroke-width="3" stroke-dasharray="10 8"/>
+                  <polygon points="930,552 950,560 930,568" fill="#f3f8f7"/>
+                  <path d="M930 600 L760 600" stroke="#f3f8f7" stroke-width="3" stroke-dasharray="10 8"/>
+                  <polygon points="760,592 740,600 760,608" fill="#f3f8f7"/>
+                </g>
+              </svg>
+            </div>
+            <div class="scene-caption"><span>04</span><h4>تحميل الطلب في الشاحنة</h4></div>
+          </div>
+
+          <!-- Scene 5: delivery across all Egypt governorates -->
+          <div class="scene" data-scene="4">
+            <div class="scene-bg">
+              <svg viewBox="0 0 1600 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <linearGradient id="s5bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#132a27"/><stop offset="100%" stop-color="#091413"/></linearGradient>
+                  <filter id="glow5"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                </defs>
+                <rect width="1600" height="800" fill="url(#s5bg)"/>
+                <!-- grid -->
+                <g stroke="#ffffff" stroke-opacity=".035" stroke-width="1">
+                  <line x1="0" y1="160" x2="1600" y2="160"/><line x1="0" y1="320" x2="1600" y2="320"/><line x1="0" y1="480" x2="1600" y2="480"/><line x1="0" y1="640" x2="1600" y2="640"/>
+                  <line x1="320" y1="0" x2="320" y2="800"/><line x1="640" y1="0" x2="640" y2="800"/><line x1="960" y1="0" x2="960" y2="800"/><line x1="1280" y1="0" x2="1280" y2="800"/>
+                </g>
+
+                <!-- Egypt map (stylized) -->
+                <g transform="translate(650,40)">
+                  <path d="M210 0 L420 0 L500 20 L560 80 L590 150 L585 210 L610 260 L640 320 L620 390 L590 430 L560 470 L540 520 L500 560 L470 610 L430 660 L400 700 L350 730 L290 740 L240 730 L210 690 L190 640 L170 580 L160 520 L150 470 L130 420 L110 370 L100 320 L80 270 L70 220 L85 170 L110 130 L140 90 L170 50 Z" fill="#1d3f3a" stroke="#72dcb0" stroke-width="3.5" stroke-linejoin="round"/>
+                  <!-- Sinai -->
+                  <path d="M500 20 L560 80 L590 150 L585 210 L560 190 L530 150 L500 110 L470 60 Z" fill="#183734" stroke="#72dcb0" stroke-width="3.5"/>
+                  <!-- Nile -->
+                  <path d="M350 120 L390 170 L430 170 L420 120 Z" fill="#234a45" opacity=".8"/>
+                  <path d="M385 145 C390 220 395 300 400 380 C405 460 405 540 390 620" fill="none" stroke="#4fb0a8" stroke-width="4" opacity=".55"/>
+                  <!-- delta branches -->
+                  <path d="M385 145 C360 130 340 120 320 115" fill="none" stroke="#4fb0a8" stroke-width="2.5" opacity=".45"/>
+                  <path d="M385 145 C410 130 435 125 455 130" fill="none" stroke="#4fb0a8" stroke-width="2.5" opacity=".45"/>
+                </g>
+
+                <!-- routes from Desouk (origin) to many governorates -->
+                <g fill="none" stroke="#5fd6a4" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="10 8" opacity=".9">
+                  <path class="route-line r1" d="M960 175 C930 185 905 200 890 215"/>
+                  <path class="route-line r2" d="M960 175 C990 180 1020 185 1045 195"/>
+                  <path class="route-line r3" d="M960 175 C985 200 1015 230 1045 255"/>
+                  <path class="route-line r4" d="M960 175 C975 235 990 290 1000 340"/>
+                  <path class="route-line r5" d="M960 175 C945 205 940 230 945 255"/>
+                  <path class="route-line r6" d="M960 175 C925 210 910 235 905 260"/>
+                  <path class="route-line r7" d="M960 175 C1005 168 1060 165 1090 175"/>
+                  <path class="route-line r8" d="M960 175 C865 175 810 185 785 205"/>
+                  <path class="route-line r9" d="M960 175 C980 320 990 420 985 500"/>
+                  <path class="route-line r10" d="M960 175 C1015 360 1035 500 1045 620"/>
+                  <path class="route-line r11" d="M960 175 C1085 260 1145 320 1185 380"/>
+                  <path class="route-line r12" d="M960 175 C900 150 860 145 835 155"/>
+                </g>
+
+                <!-- origin: Desouk / Kafr El Sheikh -->
+                <g filter="url(#glow5)"><circle class="pulse-origin" cx="960" cy="175" r="14" fill="#5fd6a4" fill-opacity=".35"/></g>
+                <g filter="url(#glow5)"><circle cx="960" cy="175" r="13" fill="#5fd6a4"/></g>
+                <circle cx="960" cy="175" r="5" fill="#0f2a25"/>
+                <text x="950" y="150" font-family="Cairo,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="end">دسوق (الانطلاق)</text>
+
+                <!-- destination dots across ALL Egypt -->
+                <g class="dest d1"><circle cx="890" cy="215" r="7" fill="#7ee0b4"/><text x="878" y="236" font-family="Cairo,sans-serif" font-size="13" font-weight="700" fill="#dcefeb" text-anchor="end">البحيرة</text></g>
+                <g class="dest d2"><circle cx="1045" cy="195" r="7" fill="#7ee0b4"/><text x="1058" y="192" font-family="Cairo,sans-serif" font-size="13" font-weight="700" fill="#dcefeb">الدقهلية</text></g>
+                <g class="dest d3"><circle cx="1045" cy="255" r="7" fill="#7ee0b4"/><text x="1058" y="260" font-family="Cairo,sans-serif" font-size="13" font-weight="700" fill="#dcefeb">الشرقية</text></g>
+                <g class="dest d4"><circle cx="1000" cy="340" r="8" fill="#f0c86a"/><text x="1015" y="348" font-family="Cairo,sans-serif" font-size="14" font-weight="800" fill="#f6e7b2">القاهرة</text></g>
+                <g class="dest d5"><circle cx="945" cy="255" r="7" fill="#7ee0b4"/><text x="932" y="272" font-family="Cairo,sans-serif" font-size="13" font-weight="700" fill="#dcefeb" text-anchor="end">المنوفية</text></g>
+                <g class="dest d6"><circle cx="905" cy="260" r="7" fill="#7ee0b4"/><text x="892" y="280" font-family="Cairo,sans-serif" font-size="13" font-weight="700" fill="#dcefeb" text-anchor="end">الغربية</text></g>
+                <g class="dest d7"><circle cx="1090" cy="175" r="7" fill="#7ee0b4"/><text x="1103" y="170" font-family="Cairo,sans-serif" font-size="13" font-weight="700" fill="#dcefeb">دمياط</text></g>
+                <g class="dest d8"><circle cx="785" cy="205" r="7" fill="#7ee0b4"/><text x="772" y="210" font-family="Cairo,sans-serif" font-size="13" font-weight="700" fill="#dcefeb" text-anchor="end">الإسكندرية</text></g>
+                <g class="dest d9"><circle cx="985" cy="500" r="7" fill="#7ee0b4"/><text x="1000" y="506" font-family="Cairo,sans-serif" font-size="13" font-weight="700" fill="#dcefeb">المنيا</text></g>
+                <g class="dest d10"><circle cx="1045" cy="620" r="7" fill="#7ee0b4"/><text x="1060" y="626" font-family="Cairo,sans-serif" font-size="13" font-weight="700" fill="#dcefeb">أسيوط / سوهاج</text></g>
+                <g class="dest d11"><circle cx="1185" cy="380" r="7" fill="#7ee0b4"/><text x="1200" y="386" font-family="Cairo,sans-serif" font-size="13" font-weight="700" fill="#dcefeb">سيناء</text></g>
+                <g class="dest d12"><circle cx="835" cy="155" r="7" fill="#7ee0b4"/><text x="822" y="150" font-family="Cairo,sans-serif" font-size="13" font-weight="700" fill="#dcefeb" text-anchor="end">مطروح</text></g>
+                <g class="dest d13"><circle cx="1085" cy="700" r="7" fill="#7ee0b4"/><text x="1100" y="706" font-family="Cairo,sans-serif" font-size="13" font-weight="700" fill="#dcefeb">أسوان</text></g>
+                <g class="dest d14"><circle cx="1125" cy="300" r="7" fill="#7ee0b4"/><text x="1140" y="306" font-family="Cairo,sans-serif" font-size="13" font-weight="700" fill="#dcefeb">الإسماعيلية</text></g>
+
+                <!-- coverage badge -->
+                <g transform="translate(90,500)">
+                  <rect x="0" y="0" width="500" height="170" rx="24" fill="rgba(10,18,17,.80)" stroke="rgba(95,214,164,.28)"/>
+                  <text x="250" y="52" font-family="Changa,sans-serif" font-size="40" font-weight="800" fill="#f3f8f7" text-anchor="middle">نوصل لكل محافظات مصر</text>
+                  <text x="250" y="92" font-family="Cairo,sans-serif" font-size="19" fill="#c7d9d5" text-anchor="middle">تغطية كاملة من الدلتا للصعيد وسيناء</text>
+                  <rect x="160" y="112" width="180" height="38" rx="19" fill="rgba(95,214,164,.14)" stroke="rgba(95,214,164,.35)"/>
+                  <text x="250" y="137" font-family="Cairo,sans-serif" font-size="15" font-weight="700" fill="#7ee0b4" text-anchor="middle">كل محافظة — في كل مكان</text>
+                </g>
+
+                <image href="logo.png" x="1220" y="565" width="260" height="120" preserveAspectRatio="xMidYMid meet" opacity=".95"/>
+              </svg>
+            </div>
+            <div class="scene-caption"><span>05</span><h4>نوصل لكل محافظات مصر</h4></div>
+          </div>
+
+          <!-- Scene 6: detailed split delivery (office + farm) -->
+          <div class="scene" data-scene="5">
+            <div class="scene-bg">
+              <svg viewBox="0 0 1600 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <linearGradient id="s6a" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e3edf3"/><stop offset="100%" stop-color="#b9cad5"/></linearGradient>
+                  <linearGradient id="s6b" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#cfe5d2"/><stop offset="100%" stop-color="#9fba9d"/></linearGradient>
+                  <linearGradient id="s6grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7fb06f"/><stop offset="100%" stop-color="#5f8f55"/></linearGradient>
+                </defs>
+
+                <!-- LEFT: Vet office / clinic (detailed) -->
+                <g>
+                  <rect x="0" y="0" width="800" height="800" fill="url(#s6a)"/>
+                  <!-- floor -->
+                  <rect x="0" y="560" width="800" height="240" fill="#b8c5ce"/>
+                  <rect x="0" y="550" width="800" height="14" fill="#cdd7de"/>
+
+                  <!-- office building -->
+                  <rect x="300" y="120" width="430" height="430" rx="10" fill="#f5f8fa" stroke="#cfd9df" stroke-width="3"/>
+                  <!-- windows -->
+                  <rect x="330" y="165" width="85" height="75" rx="5" fill="#cfe5f2" stroke="#b7cfdb"/><line x1="372" y1="165" x2="372" y2="240" stroke="#b7cfdb"/><line x1="330" y1="202" x2="415" y2="202" stroke="#b7cfdb"/>
+                  <rect x="435" y="165" width="85" height="75" rx="5" fill="#cfe5f2" stroke="#b7cfdb"/><line x1="477" y1="165" x2="477" y2="240" stroke="#b7cfdb"/><line x1="435" y1="202" x2="520" y2="202" stroke="#b7cfdb"/>
+                  <rect x="540" y="165" width="85" height="75" rx="5" fill="#cfe5f2" stroke="#b7cfdb"/><line x1="582" y1="165" x2="582" y2="240" stroke="#b7cfdb"/><line x1="540" y1="202" x2="625" y2="202" stroke="#b7cfdb"/>
+                  <!-- clinic cross -->
+                  <rect x="635" y="270" width="60" height="60" rx="10" fill="#eaf5f1" stroke="#9bcdb8"/>
+                  <rect x="660" y="280" width="10" height="40" rx="3" fill="#2f9a78"/>
+                  <rect x="645" y="295" width="40" height="10" rx="3" fill="#2f9a78"/>
+                  <!-- door -->
+                  <rect x="455" y="430" width="110" height="120" rx="8" fill="#8aa0ad" stroke="#748a98"/>
+                  <circle cx="548" cy="492" r="5" fill="#f2d57a"/>
+                  <!-- sign -->
+                  <rect x="365" y="70" width="300" height="70" rx="14" fill="#1f8f6a"/>
+                  <text x="515" y="102" font-family="Cairo,sans-serif" font-size="24" font-weight="800" fill="#fff" text-anchor="middle">مكتب بيطري</text>
+                  <text x="515" y="128" font-family="Cairo,sans-serif" font-size="13" fill="#d8efe8" text-anchor="middle">استلام أدوية ومستلزمات Multi Vet</text>
+
+                  <!-- interior/detail panel (medicines shelves) -->
+                  <rect x="25" y="120" width="245" height="360" rx="12" fill="#eef4f7" stroke="#cfd9df" stroke-width="2"/>
+                  <text x="147" y="152" font-family="Cairo,sans-serif" font-size="16" font-weight="800" fill="#2a5a52" text-anchor="middle">أدوية المكتب البيطري</text>
+                  <rect x="45" y="170" width="205" height="8" rx="2" fill="#c7b79a"/>
+                  <rect x="45" y="235" width="205" height="8" rx="2" fill="#c7b79a"/>
+                  <rect x="45" y="300" width="205" height="8" rx="2" fill="#c7b79a"/>
+                  <rect x="45" y="365" width="205" height="8" rx="2" fill="#c7b79a"/>
+                  <rect x="45" y="430" width="205" height="8" rx="2" fill="#c7b79a"/>
+                  <!-- shelf 1 -->
+                  <rect x="55" y="140" width="24" height="30" rx="4" fill="#f4f8f7"/><rect x="55" y="156" width="24" height="14" rx="0 0 4 4" fill="#2f9a78"/><text x="67" y="166" font-family="Cairo,sans-serif" font-size="5.5" font-weight="700" fill="#fff" text-anchor="middle">MV</text>
+                  <rect x="84" y="136" width="20" height="34" rx="4" fill="#f7f2e8"/><rect x="84" y="154" width="20" height="16" rx="0 0 4 4" fill="#5a8fca"/><text x="94" y="165" font-family="Cairo,sans-serif" font-size="5" font-weight="700" fill="#fff" text-anchor="middle">MV</text>
+                  <rect x="110" y="142" width="38" height="28" rx="5" fill="#fff6dd"/><rect x="110" y="156" width="38" height="14" rx="0 0 5 5" fill="#d89a4a"/><text x="129" y="166" font-family="Cairo,sans-serif" font-size="5.5" font-weight="700" fill="#fff" text-anchor="middle">Multi Vet</text>
+                  <rect x="154" y="138" width="24" height="32" rx="4" fill="#f0f7f4"/><rect x="154" y="156" width="24" height="14" rx="0 0 4 4" fill="#8a74c8"/>
+                  <rect x="184" y="140" width="50" height="30" rx="6" fill="#f8f1ea"/><rect x="184" y="156" width="50" height="14" rx="0 0 6 6" fill="#c96b5a"/><text x="209" y="166" font-family="Cairo,sans-serif" font-size="5.5" font-weight="700" fill="#fff" text-anchor="middle">Multi Vet</text>
+                  <!-- shelf 2 -->
+                  <rect x="55" y="202" width="42" height="33" rx="5" fill="#eef8f1"/><rect x="55" y="220" width="42" height="15" rx="0 0 5 5" fill="#2f9a78"/><text x="76" y="231" font-family="Cairo,sans-serif" font-size="6" font-weight="700" fill="#fff" text-anchor="middle">Multi Vet</text>
+                  <rect x="104" y="198" width="22" height="37" rx="4" fill="#f4f4fb"/><rect x="104" y="220" width="22" height="15" rx="0 0 4 4" fill="#6a8fc8"/>
+                  <rect x="132" y="204" width="50" height="31" rx="6" fill="#fff3ea"/><rect x="132" y="220" width="50" height="15" rx="0 0 6 6" fill="#d08a5a"/><text x="157" y="231" font-family="Cairo,sans-serif" font-size="6" font-weight="700" fill="#fff" text-anchor="middle">Multi Vet</text>
+                  <rect x="188" y="200" width="28" height="35" rx="4" fill="#eef6fb"/><rect x="188" y="220" width="28" height="15" rx="0 0 4 4" fill="#4f8f7b"/><text x="202" y="231" font-family="Cairo,sans-serif" font-size="5.5" font-weight="700" fill="#fff" text-anchor="middle">MV</text>
+                  <!-- shelf 3 -->
+                  <rect x="55" y="268" width="30" height="32" rx="4" fill="#f8efe8"/><rect x="55" y="286" width="30" height="14" rx="0 0 4 4" fill="#c96b5a"/>
+                  <rect x="92" y="264" width="52" height="36" rx="6" fill="#eef7f4"/><rect x="92" y="286" width="52" height="14" rx="0 0 6 6" fill="#2f9a78"/><text x="118" y="296" font-family="Cairo,sans-serif" font-size="6" font-weight="700" fill="#fff" text-anchor="middle">Multi Vet</text>
+                  <rect x="150" y="266" width="24" height="34" rx="4" fill="#fff8e8"/><rect x="150" y="286" width="24" height="14" rx="0 0 4 4" fill="#d89a4a"/>
+                  <rect x="180" y="268" width="54" height="32" rx="6" fill="#f3f7fb"/><rect x="180" y="286" width="54" height="14" rx="0 0 6 6" fill="#5a8fca"/><text x="207" y="296" font-family="Cairo,sans-serif" font-size="6" font-weight="700" fill="#fff" text-anchor="middle">Multi Vet</text>
+                  <!-- shelf 4 -->
+                  <rect x="55" y="330" width="56" height="35" rx="6" fill="#fff3ea"/><rect x="55" y="350" width="56" height="15" rx="0 0 6 6" fill="#d08a5a"/><text x="83" y="361" font-family="Cairo,sans-serif" font-size="6" font-weight="700" fill="#fff" text-anchor="middle">Multi Vet</text>
+                  <rect x="118" y="334" width="24" height="31" rx="4" fill="#eef8f1"/><rect x="118" y="350" width="24" height="15" rx="0 0 4 4" fill="#4f8f7b"/>
+                  <rect x="148" y="330" width="44" height="35" rx="6" fill="#f4f4fb"/><rect x="148" y="350" width="44" height="15" rx="0 0 6 6" fill="#6a8fc8"/><text x="170" y="361" font-family="Cairo,sans-serif" font-size="6" font-weight="700" fill="#fff" text-anchor="middle">Multi Vet</text>
+                  <rect x="198" y="332" width="36" height="33" rx="5" fill="#f8efe8"/><rect x="198" y="350" width="36" height="15" rx="0 0 5 5" fill="#c96b5a"/>
+                  <!-- shelf 5 boxes -->
+                  <rect x="52" y="392" width="72" height="38" rx="6" fill="#f0e2bf" stroke="#d0b97a"/><text x="88" y="416" font-family="Cairo,sans-serif" font-size="9" font-weight="700" fill="#6a5730" text-anchor="middle">Multi Vet</text>
+                  <rect x="132" y="388" width="60" height="42" rx="6" fill="#e6f2ec" stroke="#9bc9b6"/><text x="162" y="414" font-family="Cairo,sans-serif" font-size="9" font-weight="700" fill="#2f6f5a" text-anchor="middle">Multi Vet</text>
+                  <rect x="200" y="394" width="44" height="36" rx="6" fill="#f4e6d8" stroke="#d8bea0"/>
+
+                  <!-- desk inside office area -->
+                  <rect x="520" y="470" width="170" height="18" rx="4" fill="#8a6a54"/>
+                  <rect x="535" y="488" width="12" height="62" rx="3" fill="#6f5646"/><rect x="663" y="488" width="12" height="62" rx="3" fill="#6f5646"/>
+                  <rect x="575" y="430" width="70" height="45" rx="5" fill="#1a2630" stroke="#6a7c8a"/><rect x="582" y="436" width="56" height="30" rx="3" fill="#d9eef0"/>
+                  <text x="610" y="456" font-family="Cairo,sans-serif" font-size="8" fill="#2f6f5a" text-anchor="middle">طلبات</text>
+
+                  <!-- delivered boxes near door -->
+                  <rect x="330" y="500" width="58" height="45" rx="5" fill="#d8bc7a" stroke="#b89a5a"/><text x="359" y="527" font-family="Cairo,sans-serif" font-size="8" font-weight="700" fill="#6a5730" text-anchor="middle">Multi Vet</text>
+                  <rect x="395" y="510" width="50" height="38" rx="5" fill="#e0c98a" stroke="#c4a762"/>
+
+                  <!-- delegate delivering (left side) -->
+                  <g class="deliver-box" style="transform-origin:170px 500px">
+                    <g transform="translate(150,420)">
+                      <circle cx="40" cy="30" r="24" fill="#e8cdb8"/>
+                      <path d="M18 28 C18 10 30 2 43 2 C58 2 66 14 64 32 Z" fill="#4a3a32"/>
+                      <rect x="16" y="54" width="48" height="76" rx="16" fill="#2f8f72"/>
+                      <rect x="6" y="126" width="20" height="55" rx="7" fill="#44545f"/>
+                      <rect x="52" y="126" width="20" height="55" rx="7" fill="#44545f"/>
+                      <rect x="70" y="72" width="62" height="46" rx="5" fill="#d8bc7a" stroke="#b89a5a" stroke-width="2"/>
+                      <line x1="101" y1="72" x2="101" y2="118" stroke="#b89a5a" stroke-width="2"/>
+                      <text x="101" y="100" font-family="Cairo,sans-serif" font-size="9" font-weight="700" fill="#6a5730" text-anchor="middle">أدوية</text>
+                    </g>
+                  </g>
+                  <!-- vet receiving -->
+                  <g transform="translate(360,430)">
+                    <circle cx="40" cy="28" r="22" fill="#dfc2a8"/>
+                    <path d="M20 26 C20 10 31 2 43 2 C57 2 64 14 62 30 Z" fill="#5a4a40"/>
+                    <rect x="18" y="50" width="46" height="78" rx="14" fill="#f0f3f5" stroke="#d7dfe5"/>
+                    <rect x="18" y="50" width="46" height="24" rx="10" fill="#f8fafb"/>
+                    <path d="M30 66 L52 66" stroke="#2f9a78" stroke-width="2"/>
+                    <rect x="8" y="122" width="20" height="52" rx="7" fill="#55606a"/>
+                    <rect x="50" y="122" width="20" height="52" rx="7" fill="#55606a"/>
+                    <g class="receive-arm">
+                      <path d="M18 78 C-5 85 -15 95 -12 110" fill="none" stroke="#f0f3f5" stroke-width="12" stroke-linecap="round"/>
+                    </g>
+                  </g>
+                  <text x="400" y="740" font-family="Changa,sans-serif" font-size="36" font-weight="800" fill="#17312d" text-anchor="middle">تسليم للمكتب البيطري</text>
+                </g>
+
+                <!-- divider -->
+                <rect x="792" y="0" width="16" height="800" fill="#17312d"/>
+                <rect x="796" y="0" width="8" height="800" fill="#2a5a52" opacity=".5"/>
+
+                <!-- RIGHT: Farm (detailed) -->
+                <g>
+                  <rect x="800" y="0" width="800" height="800" fill="url(#s6b)"/>
+                  <!-- sun & clouds -->
+                  <circle cx="1400" cy="120" r="58" fill="#f4e7a1" opacity=".95"/>
+                  <circle cx="1400" cy="120" r="85" fill="#f4e7a1" opacity=".12"/>
+                  <g fill="#f7fbfd" opacity=".85">
+                    <ellipse cx="980" cy="110" rx="70" ry="26"/><ellipse cx="1030" cy="100" rx="55" ry="30"/><ellipse cx="1085" cy="112" rx="60" ry="24"/>
+                    <ellipse cx="1260" cy="150" rx="55" ry="22"/><ellipse cx="1305" cy="142" rx="45" ry="26"/><ellipse cx="1345" cy="152" rx="45" ry="20"/>
+                  </g>
+                  <!-- hills -->
+                  <path d="M800 420 C950 390 1100 440 1280 405 C1420 380 1500 400 1600 390 L1600 560 L800 560 Z" fill="#7dac72"/>
+                  <path d="M800 480 C920 465 1050 490 1200 470 C1380 450 1500 470 1600 465 L1600 560 L800 560 Z" fill="#6a9a62" opacity=".75"/>
+                  <!-- ground -->
+                  <rect x="800" y="560" width="800" height="240" fill="url(#s6grass)"/>
+                  <rect x="800" y="550" width="800" height="16" fill="#8eb07f"/>
+
+                  <!-- barn -->
+                  <g transform="translate(1285,270)">
+                    <path d="M0 110 L100 10 L200 110 L200 270 L0 270 Z" fill="#c85a4a"/>
+                    <path d="M100 10 L200 110 L0 110 Z" fill="#b44a3d"/>
+                    <rect x="78" y="175" width="50" height="95" rx="5" fill="#7a4a3a"/>
+                    <rect x="18" y="135" width="40" height="38" rx="4" fill="#f2e6c8"/><line x1="38" y1="135" x2="38" y2="173" stroke="#c8b88a"/><line x1="18" y1="154" x2="58" y2="154" stroke="#c8b88a"/>
+                    <rect x="142" y="135" width="40" height="38" rx="4" fill="#f2e6c8"/><line x1="162" y1="135" x2="162" y2="173" stroke="#c8b88a"/><line x1="142" y1="154" x2="182" y2="154" stroke="#c8b88a"/>
+                    <circle cx="100" cy="92" r="16" fill="#f2e6c8" opacity=".9"/>
+                    <circle cx="100" cy="92" r="10" fill="none" stroke="#c8b88a" stroke-width="2"/>
+                  </g>
+
+                  <!-- trees -->
+                  <g transform="translate(860,360)">
+                    <rect x="28" y="70" width="20" height="110" rx="5" fill="#7a5a3e"/>
+                    <circle cx="38" cy="55" r="42" fill="#5f9a58"/><circle cx="10" cy="75" r="30" fill="#6aaa62"/><circle cx="68" cy="75" r="30" fill="#548f4f"/>
+                  </g>
+                  <g transform="translate(1505,380)">
+                    <rect x="22" y="60" width="16" height="100" rx="5" fill="#7a5a3e"/>
+                    <circle cx="30" cy="50" r="36" fill="#5f9a58"/><circle cx="8" cy="68" r="24" fill="#6aaa62"/><circle cx="54" cy="70" r="24" fill="#548f4f"/>
+                  </g>
+
+                  <!-- fence -->
+                  <g fill="none" stroke="#efe7d6" stroke-width="6" stroke-linecap="round">
+                    <line x1="830" y1="520" x2="1250" y2="520"/><line x1="830" y1="555" x2="1250" y2="555"/>
+                    <line x1="860" y1="495" x2="860" y2="575"/><line x1="935" y1="495" x2="935" y2="575"/><line x1="1010" y1="495" x2="1010" y2="575"/><line x1="1085" y1="495" x2="1085" y2="575"/><line x1="1160" y1="495" x2="1160" y2="575"/><line x1="1235" y1="495" x2="1235" y2="575"/>
+                  </g>
+
+                  <!-- cow -->
+                  <g class="animal-bob" transform="translate(960,485)">
+                    <ellipse cx="60" cy="40" rx="72" ry="40" fill="#f5f1ea"/>
+                    <ellipse cx="35" cy="48" rx="18" ry="14" fill="#4a3f3a" opacity=".35"/>
+                    <ellipse cx="85" cy="32" rx="14" ry="10" fill="#4a3f3a" opacity=".35"/>
+                    <ellipse cx="65" cy="62" rx="10" ry="7" fill="#4a3f3a" opacity=".2"/>
+                    <rect x="10" y="70" width="10" height="38" rx="4" fill="#d8d2c8"/><rect x="45" y="70" width="10" height="38" rx="4" fill="#d8d2c8"/>
+                    <rect x="80" y="70" width="10" height="38" rx="4" fill="#d8d2c8"/><rect x="110" y="70" width="10" height="38" rx="4" fill="#d8d2c8"/>
+                    <path d="M125 20 C145 10 160 15 165 35 C168 52 155 62 140 60 L125 45 Z" fill="#f5f1ea"/>
+                    <ellipse cx="150" cy="46" rx="14" ry="10" fill="#e8cdb8"/>
+                    <circle cx="152" cy="28" r="3" fill="#2a2a2a"/><circle cx="164" cy="32" r="3" fill="#2a2a2a"/>
+                    <path d="M138 18 L130 5 L142 15 Z" fill="#d8c8b8"/><path d="M160 20 L170 8 L166 22 Z" fill="#d8c8b8"/>
+                    <path d="M-5 35 C-15 30 -18 20 -12 15" fill="none" stroke="#d8d2c8" stroke-width="4" stroke-linecap="round"/>
+                  </g>
+
+                  <!-- sheep group -->
+                  <g class="animal-bob b2" transform="translate(1135,545)">
+                    <ellipse cx="40" cy="25" rx="45" ry="28" fill="#f0ece6"/>
+                    <circle cx="10" cy="15" r="14" fill="#f0ece6"/><circle cx="30" cy="8" r="14" fill="#f0ece6"/><circle cx="55" cy="8" r="14" fill="#f0ece6"/><circle cx="72" cy="18" r="13" fill="#f0ece6"/>
+                    <circle cx="88" cy="30" r="16" fill="#e8dccf"/>
+                    <circle cx="94" cy="26" r="2.5" fill="#333"/>
+                    <rect x="15" y="45" width="8" height="22" rx="3" fill="#8a8278"/><rect x="35" y="45" width="8" height="22" rx="3" fill="#8a8278"/><rect x="55" y="45" width="8" height="22" rx="3" fill="#8a8278"/><rect x="72" y="45" width="8" height="22" rx="3" fill="#8a8278"/>
+                  </g>
+                  <g class="animal-bob b3" transform="translate(1260,575)">
+                    <ellipse cx="30" cy="20" rx="34" ry="22" fill="#ece8e2"/>
+                    <circle cx="8" cy="12" r="11" fill="#ece8e2"/><circle cx="24" cy="6" r="11" fill="#ece8e2"/><circle cx="42" cy="8" r="10" fill="#ece8e2"/>
+                    <circle cx="64" cy="24" r="13" fill="#e3d8cb"/>
+                    <circle cx="69" cy="21" r="2.2" fill="#333"/>
+                    <rect x="14" y="36" width="7" height="18" rx="3" fill="#8a8278"/><rect x="30" y="36" width="7" height="18" rx="3" fill="#8a8278"/><rect x="46" y="36" width="7" height="18" rx="3" fill="#8a8278"/>
+                  </g>
+
+                  <!-- chickens -->
+                  <g class="animal-bob b3" transform="translate(865,600)">
+                    <ellipse cx="18" cy="12" rx="18" ry="14" fill="#f2e8d8"/>
+                    <circle cx="36" cy="4" r="8" fill="#f2e8d8"/>
+                    <polygon points="44,4 52,7 44,10" fill="#e6a44a"/>
+                    <circle cx="39" cy="2" r="1.8" fill="#333"/>
+                    <path d="M36 -4 L38 -9 L40 -4 Z" fill="#d85a4a"/>
+                    <rect x="10" y="24" width="4" height="12" rx="2" fill="#d8a45a"/><rect x="22" y="24" width="4" height="12" rx="2" fill="#d8a45a"/>
+                  </g>
+                  <g class="animal-bob b2" transform="translate(910,620)">
+                    <ellipse cx="16" cy="10" rx="15" ry="12" fill="#efe3cf"/>
+                    <circle cx="31" cy="3" r="7" fill="#efe3cf"/>
+                    <polygon points="38,3 45,6 38,8" fill="#e6a44a"/>
+                    <circle cx="34" cy="1" r="1.5" fill="#333"/>
+                    <rect x="9" y="20" width="3.5" height="10" rx="2" fill="#d8a45a"/><rect x="20" y="20" width="3.5" height="10" rx="2" fill="#d8a45a"/>
+                  </g>
+
+                  <!-- feed bags / farm supplies -->
+                  <g>
+                    <rect x="1415" y="585" width="55" height="55" rx="6" fill="#e8d7a8" stroke="#cdb87a"/>
+                    <text x="1442" y="618" font-family="Cairo,sans-serif" font-size="10" font-weight="700" fill="#7a6530" text-anchor="middle">علف</text>
+                    <rect x="1475" y="595" width="50" height="45" rx="6" fill="#e0cfa0" stroke="#cdb87a"/>
+                  </g>
+
+                  <!-- farmer receiving -->
+                  <g transform="translate(1225,465)">
+                    <circle cx="40" cy="28" r="22" fill="#dfc2a8"/>
+                    <path d="M20 26 C20 10 31 2 43 2 C57 2 64 14 62 30 Z" fill="#7a5a3a"/>
+                    <rect x="18" y="50" width="46" height="78" rx="14" fill="#5577a0"/>
+                    <rect x="8" y="122" width="20" height="52" rx="7" fill="#55606a"/>
+                    <rect x="50" y="122" width="20" height="52" rx="7" fill="#55606a"/>
+                    <g class="receive-arm">
+                      <path d="M18 78 C-5 85 -15 95 -12 110" fill="none" stroke="#5577a0" stroke-width="12" stroke-linecap="round"/>
+                    </g>
+                  </g>
+
+                  <!-- delegate delivering to farm -->
+                  <g class="deliver-box" style="transform-origin:1010px 540px">
+                    <g transform="translate(1000,455)">
+                      <circle cx="40" cy="30" r="24" fill="#e8cdb8"/>
+                      <path d="M18 28 C18 10 30 2 43 2 C58 2 66 14 64 32 Z" fill="#5a4638"/>
+                      <rect x="16" y="54" width="48" height="76" rx="16" fill="#2f8f72"/>
+                      <rect x="6" y="126" width="20" height="55" rx="7" fill="#44545f"/>
+                      <rect x="52" y="126" width="20" height="55" rx="7" fill="#44545f"/>
+                      <rect x="70" y="72" width="62" height="46" rx="5" fill="#d8bc7a" stroke="#b89a5a" stroke-width="2"/>
+                      <line x1="101" y1="72" x2="101" y2="118" stroke="#b89a5a" stroke-width="2"/>
+                      <text x="101" y="100" font-family="Cairo,sans-serif" font-size="9" font-weight="700" fill="#6a5730" text-anchor="middle">أدوية</text>
+                    </g>
+                  </g>
+
+                  <!-- delivered boxes at farm -->
+                  <rect x="1125" y="595" width="56" height="42" rx="5" fill="#d8bc7a" stroke="#b89a5a"/>
+                  <text x="1153" y="620" font-family="Cairo,sans-serif" font-size="8" font-weight="700" fill="#6a5730" text-anchor="middle">Multi Vet</text>
+                  <rect x="1188" y="605" width="48" height="34" rx="5" fill="#e0c98a" stroke="#c4a762"/>
+
+                  <text x="1200" y="742" font-family="Changa,sans-serif" font-size="36" font-weight="800" fill="#17312d" text-anchor="middle">تسليم للمزرعة</text>
+                  <text x="1200" y="770" font-family="Cairo,sans-serif" font-size="15" fill="#244a3f" text-anchor="middle">أدوية ومستلزمات تصل لصاحب المزرعة</text>
+                </g>
+              </svg>
+            </div>
+            <div class="scene-caption"><span>06</span><h4>التسليم للمكتب والمزرعة</h4></div>
+          </div>
+        </div>
+
+        </div>
+
+        <div class="steps-bar" id="stepsBar">
+          <button class="step-btn active" data-step="0"><small>01</small>بحث عن Multi Vet</button>
+          <button class="step-btn" data-step="1"><small>02</small>اختيار الدواء</button>
+          <button class="step-btn" data-step="2"><small>03</small>استلام الطلب</button>
+          <button class="step-btn" data-step="3"><small>04</small>تحميل الشاحنة</button>
+          <button class="step-btn" data-step="4"><small>05</small>تغطية مصر</button>
+          <button class="step-btn" data-step="5"><small>06</small>التسليم</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </section>
+
+  <div class="video-strip">
+    <video class="sec-video" autoplay muted loop playsinline>
+      <source src="vid-mice.mp4" type="video/mp4">
+    </video>
+    <div class="sec-shade shade-green"></div>
+    <div class="video-strip-inner reveal">
+      <div class="sec-label">Multi Vet</div>
+      <h3>نرافقك من المنتج<br>حتى باب المزرعة</h3>
+      <p>أدوية بيطرية، متابعة، وتوصيل يصل لكل مكان في مصر.</p>
+    </div>
+  </div>
+
+<section class="services with-video">
+    <video class="sec-video" autoplay muted loop playsinline>
+      <source src="vid-camels.mp4" type="video/mp4">
+    </video>
+    <div class="sec-shade shade-dark"></div>
+    <div class="container">
+      <div class="sec-head row">
+        <div class="reveal"><div class="sec-label">خدماتنا</div><h2 class="sec-title">حلول بيطرية<br>بدون تعقيد</h2></div>
+        <p class="sec-desc reveal d1">من المنتج المناسب إلى الوصول السريع — كل شيء واضح ومباشر.</p>
+      </div>
+      <div class="services-grid reveal">
+        <div class="svc"><span class="svc-num">01 /</span><h3>أدوية بيطرية</h3><p>أدوية موثوقة للوقاية والعلاج تناسب احتياج الماشية والدواجن.</p></div>
+        <div class="svc"><span class="svc-num">02 /</span><h3>مكملات ودعم</h3><p>مستحضرات تقوي المناعة وتدعم النمو والإنتاج.</p></div>
+        <div class="svc"><span class="svc-num">03 /</span><h3>توصيل ومتابعة</h3><p>نجهز طلبك ونوصله لك بسرعة مع متابعة واهتمام.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="video-strip">
+    <video class="sec-video" autoplay muted loop playsinline><source src="vid-a7.mp4" type="video/mp4"></video>
+    <div class="sec-shade shade-side"></div>
+    <div class="video-strip-inner reveal"><div class="sec-label">رعاية وعلاج</div><h3>متابعة بيطرية دقيقة</h3><p>اهتمام بصحة الحيوان في كل مرحلة.</p></div>
+  </div>
+
+        <section class="products with-video" id="products">
+    <video class="sec-video" autoplay muted loop playsinline>
+      <source src="vid-pills.mp4" type="video/mp4">
+    </video>
+    <div class="sec-shade shade-dark"></div>
+    <div class="container">
+      <div class="sec-head row">
+        <div class="reveal">
+          <div class="sec-label">المنتجات</div>
+          <h2 class="sec-title">الأدوية</h2>
+        </div>
+      </div>
+
+      <style>
+        .med-wrap{max-width:980px;margin:0 auto;text-align:center}
+        .med-main{width:min(260px,72vw);margin:0 auto;border-radius:28px;border:1px solid rgba(95,214,164,.25);background:rgba(10,18,17,.78);backdrop-filter:blur(10px);padding:20px;box-shadow:0 14px 40px rgba(0,0,0,.25);animation:floatBox 4s ease-in-out infinite}
+        .med-main .title{color:#5fd6a4;font-weight:800;margin-bottom:12px;font-size:18px}
+        .med-main .logo-wrap{width:min(150px,40vw);aspect-ratio:1/1;margin:0 auto;border-radius:20px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;padding:14px}
+        .med-main .logo-wrap img{width:100%;height:100%;object-fit:contain}
+        .med-pipes{width:min(760px,100%);height:180px;margin:8px auto 0;display:block}
+        .flow-line{fill:none;stroke-width:10;stroke-linecap:round;stroke-dasharray:18 14;animation:flowDash 1s linear infinite}
+        .flow-line.green{stroke:#5fd6a4;filter:drop-shadow(0 0 6px rgba(95,214,164,.95)) drop-shadow(0 0 14px rgba(95,214,164,.55))}
+        .flow-line.blue{stroke:#4da3ff;filter:drop-shadow(0 0 6px rgba(77,163,255,.95)) drop-shadow(0 0 14px rgba(77,163,255,.55))}
+        .flow-glow{fill:none;stroke-width:20;stroke-linecap:round;stroke-dasharray:18 14;animation:flowDash 1s linear infinite;opacity:.22}
+        .flow-glow.green{stroke:#5fd6a4}.flow-glow.blue{stroke:#4da3ff}
+        .med-options{display:flex;justify-content:space-between;gap:24px;max-width:760px;margin:0 auto}
+        .med-box{width:min(150px,34vw);aspect-ratio:1/1;border-radius:22px;border:1px solid rgba(255,255,255,.12);background:rgba(10,18,17,.72);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.2);animation:floatBox 3.4s ease-in-out infinite}
+        .med-box.right{animation-delay:1s}
+        .med-box img{width:100%;height:100%;object-fit:contain;border-radius:12px}
+        @keyframes flowDash{from{stroke-dashoffset:64}to{stroke-dashoffset:0}}
+        @keyframes floatBox{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+        @media (max-width:700px){.med-pipes{height:140px}.med-box{width:min(130px,38vw)}}
+      </style>
+
+      <div class="med-wrap reveal">
+        <div class="med-main">
+          <div class="title">أدوية</div>
+          <div class="logo-wrap">
+            <img src="logo.png" alt="Multi Vet">
+          </div>
+        </div>
+
+        <svg class="med-pipes" viewBox="0 0 760 180" aria-hidden="true">
+          <!-- green hose to left box -->
+          <path class="flow-glow green" d="M380 10 C 380 70, 250 70, 180 110 C 140 135, 120 150, 110 170" />
+          <path class="flow-line green" d="M380 10 C 380 70, 250 70, 180 110 C 140 135, 120 150, 110 170" />
+          <polygon points="110,170 100,150 122,152" fill="#5fd6a4" style="filter:drop-shadow(0 0 8px rgba(95,214,164,.9))"/>
+
+          <!-- blue hose to right box -->
+          <path class="flow-glow blue" d="M380 10 C 380 70, 510 70, 580 110 C 620 135, 640 150, 650 170" />
+          <path class="flow-line blue" d="M380 10 C 380 70, 510 70, 580 110 C 620 135, 640 150, 650 170" />
+          <polygon points="650,170 638,152 660,150" fill="#4da3ff" style="filter:drop-shadow(0 0 8px rgba(77,163,255,.9))"/>
+        </svg>
+
+        <div class="med-options">
+          <a href="category.html?cat=option1" class="med-box" style="text-decoration:none">
+            <img src="option-1.png" alt="خيار 1">
+          </a>
+          <a href="category.html?cat=option2" class="med-box right" style="text-decoration:none">
+            <img src="option-2.png" alt="خيار 2">
+          </a>
+        </div>
+      </div>
+
+      <div class="reveal" style="display:none" aria-hidden="true">
+        <div id="searchCount"></div>
+        <input id="productSearch" type="hidden">
+        <div id="noResults"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="video-strip">
+    <video class="sec-video" autoplay muted loop playsinline><source src="vid-goats2.mp4" type="video/mp4"></video>
+    <div class="sec-shade shade-green"></div>
+    <div class="video-strip-inner reveal"><div class="sec-label">أدوية بيطرية</div><h3>حلول موثوقة لصحة الحيوان</h3><p>منتجات مختارة بعناية للمزارع والمكاتب البيطرية.</p></div>
+  </div>
+
+  <div class="video-strip">
+    <video class="sec-video" autoplay muted loop playsinline>
+      <source src="vid-camels.mp4" type="video/mp4">
+    </video>
+    <div class="sec-shade shade-side"></div>
+    <div class="video-strip-inner reveal">
+      <div class="sec-label">تغطية كاملة</div>
+      <h3>نصل لكل محافظات مصر</h3>
+      <p>من دسوق إلى أي محافظة — طلبك يوصل بسرعة واهتمام.</p>
+    </div>
+  </div>
+
+  <section id="contact" class="with-video">
+    <video class="sec-video" autoplay muted loop playsinline>
+      <source src="vid-animal2.mp4" type="video/mp4">
+    </video>
+    <div class="sec-shade shade-side"></div>
+    <div class="container">
+      <div class="sec-head row">
+        <div class="reveal"><div class="sec-label">تواصل معنا</div><h2 class="sec-title">تواصل معنا مباشرة</h2></div>
+        <p class="sec-desc reveal d1">جاهزون لخدمتك والرد على طلباتك.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="c-card reveal">
+          <h3>بيانات الشركة</h3>
+          <div class="c-row"><div class="c-ic">01</div><div><h4>الهاتف</h4><p><a href="https://wa.me/201004898046" target="_blank" rel="noopener" style="color:#fff;font-weight:700">01004898046</a></p></div></div>
+          <div class="c-row"><div class="c-ic">02</div><div><h4>إدارة الشركة</h4><p>الدكتور إبراهيم أبو عطية</p></div></div>
+          <div class="c-row"><div class="c-ic">03</div><div><h4>النشاط</h4><p>أدوية ومستحضرات بيطرية</p></div></div>
+        </div>
+        <div class="c-card reveal d1">
+          <h3>الفروع</h3>
+          <div class="branch"><div class="bl">الفرع الرئيسي</div><h4>دسوق - كفر الشيخ</h4><p>طريق فوه، بعد فيلا هدير، أمام مسجد أبو بكر الصديق، مدينة دسوق.</p></div>
+          <div class="branch"><div class="bl">الفرع الثاني</div><h4>الشباسية - مركز دسوق</h4><p>قرية الشباسية، مركز دسوق، كفر الشيخ.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="video-strip">
+    <video class="sec-video" autoplay muted loop playsinline><source src="vid-flamingos.mp4" type="video/mp4"></video>
+    <div class="sec-shade shade-dark"></div>
+    <div class="video-strip-inner reveal"><div class="sec-label">Multi Vet</div><h3>شريكك في الصحة البيطرية</h3><p>أدوية بيطرية — دعم — توصيل لكل محافظات مصر.</p></div>
+  </div>
+
+  <footer>
+    <div class="container foot">
+      <div class="foot-brand"><img src="logo.png" alt="Multi Vet"></div>
+      <div class="pay-methods" aria-label="طرق الدفع">
+        <a class="pay-badge" href="https://www.instapay.eg" target="_blank" rel="noopener" id="instapayPayBtn" title="InstaPay" aria-label="InstaPay">
+          <img src="instapay-logo.png" alt="InstaPay" style="height:44px;width:auto;display:block">
+        </a>
+        <a class="pay-badge" href="https://web.vodafone.com.eg/ar/vodafone-cash" target="_blank" rel="noopener" id="vcashPayBtn" title="Vodafone Cash" aria-label="Vodafone Cash" style="flex-direction:column;align-items:flex-end;gap:2px">
+          <img src="vodafone-logo.svg" alt="Vodafone" style="height:26px;width:auto;display:block">
+          <span style="color:#e60000;font-weight:700;font-size:15px;line-height:1;font-family:Arial,Helvetica,sans-serif;letter-spacing:.3px">Cash</span>
+        </a>
+      </div>
+      <div>© 2026 Multi Vet - مالتي فيت للأدوية البيطرية. جميع الحقوق محفوظة.</div>
+      <div class="socials">
+        <a class="social wa" href="https://wa.me/201004898046" target="_blank" rel="noopener" aria-label="واتساب">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.94 11.94 0 0 0 12.02 0C5.4 0 .02 5.37.02 11.98c0 2.11.55 4.17 1.6 5.99L0 24l6.2-1.6a11.96 11.96 0 0 0 5.82 1.48h.01c6.61 0 11.99-5.38 11.99-11.99 0-3.2-1.25-6.21-3.5-8.41ZM12.03 21.86h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.68.95.98-3.58-.24-.37a9.86 9.86 0 0 1-1.52-5.29c0-5.46 4.45-9.91 9.92-9.91 2.65 0 5.14 1.03 7.01 2.9a9.84 9.84 0 0 1 2.9 7.02c0 5.46-4.45 9.87-9.96 9.87Zm5.44-7.4c-.3-.15-1.77-.87-2.05-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+        </a>
+        <a class="social fb" href="https://www.facebook.com/share/18mB4w6Zy3/" target="_blank" rel="noopener" aria-label="فيسبوك">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46H15.2c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/></svg>
+        </a>
+        <button class="social loc" id="locationBtn" type="button" aria-label="صور مقر الشركة" title="صور مقر الشركة">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <div class="lightbox" id="lightbox">
+    <button class="lb-close" id="lbClose" aria-label="إغلاق">×</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="السابق">‹</button>
+    <img id="lbImg" src="" alt="صورة المنتج">
+    <button class="lb-nav lb-next" id="lbNext" aria-label="التالي">›</button>
+  </div>
+
+  <div class="product-modal" id="productModal">
+    <div class="product-modal-card">
+      <button class="pm-close" id="pmClose" aria-label="إغلاق">×</button>
+      <div class="pm-media">
+        <img id="pmMain" class="pm-main" src="" alt="">
+        <div class="pm-thumbs" id="pmThumbs"></div>
+      </div>
+      <div class="pm-body">
+        <span class="pm-cat" id="pmCat"></span>
+        <h2 id="pmName"></h2>
+        <div class="pm-price" id="pmPrice"></div>
+        <p class="pm-desc" id="pmDesc"></p>
+        <div class="pm-actions">
+          <button class="btn btn-primary" id="pmAddCart" type="button">أضف إلى السلة</button>
+          <button class="btn share-btn" id="pmShare" type="button">مشاركة المنتج</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="سلة المشتريات">
+    <div class="cart-head">
+      <h3>سلة الطلبات</h3>
+      <button class="cart-close" id="cartClose" aria-label="إغلاق">×</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-foot">
+      <div class="cart-total"><span>الإجمالي</span><strong id="cartTotal">0 ج.م</strong></div>
+      <div class="cart-actions">
+        <button class="btn btn-whats btn-block" id="checkoutBtn" type="button">إتمام الطلب</button>
+        <a class="btn btn-ghost btn-block" id="cartWhatsapp" href="#" target="_blank" rel="noopener">طلب سريع عبر واتساب</a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="product-modal" id="checkoutModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:24px;z-index:170">
+    <div style="width:min(860px,96vw);max-height:92vh;overflow:auto;background:#101b19;border:1px solid var(--line);border-radius:24px;padding:28px;position:relative">
+      <button id="checkoutClose" type="button" style="position:absolute;top:14px;left:14px;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#162422;color:#fff;font-size:22px;cursor:pointer">x</button>
+      <div class="sec-label">إتمام الشراء</div>
+      <h2 style="margin:0 0 8px;font-family:'Changa',sans-serif;font-size:38px">إتمام الطلب</h2>
+      <p style="margin:0 0 18px;color:#aebfbb;line-height:1.9">أكمل بياناتك مثل أمازون: العنوان ← الدفع ← مراجعة وتأكيد.</p>
+
+      <div id="checkoutSteps" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px">
+        <div class="co-step" data-step="1" style="padding:12px;border-radius:12px;border:1px solid rgba(95,214,164,.35);background:rgba(95,214,164,.08);text-align:center;font-weight:800">1. العنوان</div>
+        <div class="co-step" data-step="2" style="padding:12px;border-radius:12px;border:1px solid var(--line);background:#0c1716;text-align:center;font-weight:800;color:#9fb2ae">2. الدفع</div>
+        <div class="co-step" data-step="3" style="padding:12px;border-radius:12px;border:1px solid var(--line);background:#0c1716;text-align:center;font-weight:800;color:#9fb2ae">3. المراجعة</div>
+      </div>
+
+            <script>
+        window.__sendOrder = function(){
+          try {
+            var cart = [];
+            try { cart = JSON.parse(localStorage.getItem('multivet_cart')||'[]'); } catch(e){ cart=[]; }
+            var f = document.getElementById('checkoutForm');
+            if(!f) return;
+            var d = Object.fromEntries(new FormData(f).entries());
+            var name = (d.name||'').trim();
+            var phone = (d.phone||'').trim().replace(/\s+/g,'');
+            var email = (d.email||'').trim();
+            var address = (d.address||'').trim();
+            var emailOk = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email);
+            var phoneOk = /^01[0125][0-9]{8}$/.test(phone);
+            if(name.length < 2){ alert('من فضلك اكتب اسم صحيح.'); return; }
+            if(!phoneOk){ alert('من فضلك اكتب رقم هاتف صحيح (11 رقم ويبدأ بـ 01).'); return; }
+            if(!emailOk){ alert('من فضلك اكتب إيميل صحيح.'); return; }
+            if(address.length < 5){ alert('من فضلك اكتب العنوان بالتفصيل.'); return; }
+            var lines = cart.map(function(i){ var p=Number(i.price)||0; return '- ' + i.name + ' × ' + i.qty + (p>0 ? ' | السعر: ' + p + ' ج.م | الإجمالي: ' + (p*i.qty) + ' ج.م' : ' | السعر: يتم التأكيد'); });
+            var sum = cart.reduce(function(s,i){ return s + (Number(i.price)||0)*i.qty; },0);
+            var msg = [
+              'طلب جديد من موقع Multi Vet',
+              '',
+              'المنتجات:',
+              lines.length ? lines.join('\n') : '-',
+              '',
+              'الإجمالي النهائي: ' + (sum>0 ? sum + ' ج.م' : 'يتم التأكيد'),
+              'طريقة الدفع: ' + (d.payment || 'واتساب'),
+              '',
+              'بيانات العميل:',
+              'الاسم: ' + name,
+              'رقم الهاتف: ' + phone,
+              'الإيميل: ' + email,
+              'العنوان: ' + address,
+              'ملاحظات: ' + ((d.notes||'').trim() || '-')
+            ].join('\n');
+            window.location.href = 'https://wa.me/201004898046?text=' + encodeURIComponent(msg);
+          } catch(err) {
+            alert('حدث خطأ، جرّب تاني.');
+          }
+        };
+      </script>
+<form id="checkoutForm" name="multivet-order" method="POST" data-netlify="true" netlify-honeypot="bot-field" style="display:grid;gap:14px">
+        <input type="hidden" name="form-name" value="multivet-order">
+        <p style="display:none"><label>Don't fill this out: <input name="bot-field"></label></p>
+        <input type="hidden" name="order_items" id="orderItemsField">
+        <input type="hidden" name="order_total" id="orderTotalField">
+        <input type="hidden" name="order_id" id="orderIdField">
+
+        <div class="co-panel" data-panel="1" style="display:grid;gap:14px">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <label style="display:grid;gap:6px;color:#dbe9e6;font-weight:700">الاسم الكامل
+              <input name="name" required style="padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#111d1b;color:#fff;font-family:'Cairo',sans-serif">
+            </label>
+            <label style="display:grid;gap:6px;color:#dbe9e6;font-weight:700">رقم الهاتف
+              <input name="phone" required style="padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#111d1b;color:#fff;font-family:'Cairo',sans-serif">
+            </label>
+          </div>
+          <label style="display:grid;gap:6px;color:#dbe9e6;font-weight:700">البريد الإلكتروني (اختياري)
+            <input name="email" type="email" style="padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#111d1b;color:#fff;font-family:'Cairo',sans-serif">
+          </label>
+          <label style="display:grid;gap:6px;color:#dbe9e6;font-weight:700">العنوان بالتفصيل
+            <input name="address" required placeholder="المحافظة - المدينة - العنوان" style="padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#111d1b;color:#fff;font-family:'Cairo',sans-serif">
+          </label>
+          <label style="display:grid;gap:6px;color:#dbe9e6;font-weight:700">ملاحظات التوصيل (اختياري)
+            <input name="notes" style="padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#111d1b;color:#fff;font-family:'Cairo',sans-serif">
+          </label>
+        </div>
+
+                <div class="co-panel" data-panel="2" style="display:grid;gap:14px">
+          <div style="display:grid;gap:10px">
+            <label style="display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;border:1px solid rgba(95,214,164,.35);background:rgba(95,214,164,.08);cursor:pointer">
+              <input type="radio" name="payment" value="ÙˆØ§ØªØ³Ø§Ø¨" checked style="margin-top:4px">
+              <div><strong>Ø§Ù„Ø·Ù„Ø¨ Ø¹Ø¨Ø± ÙˆØ§ØªØ³Ø§Ø¨</strong><div class="muted" style="color:#aebfbb;font-size:14px">Ø³ÙŠØªÙ… Ø¥Ø±Ø³Ø§Ù„ Ø·Ù„Ø¨Ùƒ ÙˆØªØ£ÙƒÙŠØ¯Ù‡ Ø¹Ø¨Ø± ÙˆØ§ØªØ³Ø§Ø¨ Ø¹Ù„Ù‰ Ø±Ù‚Ù… Ø§Ù„Ø´Ø±ÙƒØ©.</div></div>
+            </label>
+          </div>
+        </div>
+<div class="co-panel" data-panel="3" style="display:grid;gap:14px">
+          <div id="checkoutSummary" style="padding:16px 18px;border-radius:14px;background:#0c1716;border:1px solid var(--line);color:#cfe0dc;line-height:1.9"></div>
+          <div style="padding:14px 16px;border-radius:14px;background:rgba(95,214,164,.06);border:1px solid rgba(95,214,164,.18);color:#dff8ee;line-height:1.9">
+            بالضغط على "تأكيد الطلب" سيتم إنشاء رقم طلب وحفظه وإرسال التفاصيل عبر واتساب.
+          </div>
+        </div>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between">
+          <button type="button" id="checkoutPrev" class="btn btn-ghost" style="display:none">رجوع</button>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-right:auto">
+            <button type="button" id="checkoutNext" class="btn btn-primary" style="display:none">التالي</button>
+            <button type="button" id="checkoutSubmit" class="btn btn-primary" onclick="window.__sendOrder && window.__sendOrder()">تأكيد الطلب</button>
+
+          </div>
+        </div>
+        <div id="checkoutStatus" style="color:#9adbbf;min-height:24px"></div>
+      </form>
+    </div>
+  </div>
+  <script>
+
+    // reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); observer.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // motion graphic: 6 scenes, stable auto-play
+    const scenes = Array.from(document.querySelectorAll('.scene'));
+    const steps = Array.from(document.querySelectorAll('.step-btn'));
+    let current = 0;
+    let timer = null;
+    function showScene(i){
+      current = ((i % scenes.length) + scenes.length) % scenes.length;
+      scenes.forEach((s,idx)=> s.classList.toggle('active', idx === current));
+      steps.forEach((b,idx)=> b.classList.toggle('active', idx===current));
+    }
+    function nextScene(){ showScene(current + 1); }
+    function startAuto(){ stopAuto(); timer = setInterval(nextScene, 4167); }
+    function stopAuto(){ if(timer){ clearInterval(timer); timer = null; } }
+    steps.forEach(btn => btn.addEventListener('click', () => { showScene(Number(btn.dataset.step||0)); startAuto(); }));
+    const stage = document.getElementById('motionStage');
+    if(stage){
+      stage.addEventListener('mouseenter', stopAuto);
+      stage.addEventListener('mouseleave', startAuto);
+    }
+    showScene(0);
+    startAuto();
+
+    // Cart
+    const CART_KEY = 'multivet_cart';
+    const cartBtn = document.getElementById('cartBtn');
+    const cartOverlay = document.getElementById('cartOverlay');
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartClose = document.getElementById('cartClose');
+    const cartItemsEl = document.getElementById('cartItems');
+    const cartCountEl = document.getElementById('cartCount');
+    const cartTotalEl = document.getElementById('cartTotal');
+    const cartWhatsapp = document.getElementById('cartWhatsapp');
+    let cart = [];
+
+    function loadCart(){ try { cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]'); } catch(e){ cart = []; } }
+    function saveCart(){ localStorage.setItem(CART_KEY, JSON.stringify(cart)); }
+    function cartQty(){ return cart.reduce((s,i)=>s + i.qty, 0); }
+    function cartSum(){ return cart.reduce((s,i)=>s + (Number(i.price)||0) * i.qty, 0); }
+    function money(n){ n = Number(n)||0; return n > 0 ? n + ' ج.م' : 'السعر عند الطلب'; }
+
+    function openCart(){ cartDrawer.classList.add('open'); cartOverlay.classList.add('open'); }
+    function closeCart(){ cartDrawer.classList.remove('open'); cartOverlay.classList.remove('open'); }
+
+    function renderCart(){
+      const count = cartQty();
+      cartCountEl.textContent = count;
+      cartCountEl.classList.toggle('hidden', count === 0);
+      const sum = cartSum();
+      cartTotalEl.textContent = sum > 0 ? sum + ' ج.م' : 'يُحدد عند التأكيد';
+      if(!cart.length){
+        cartItemsEl.innerHTML = '<div class="cart-empty">السلة فارغة.<br>اختر منتج واضغط "أضف إلى السلة".</div>';
+      } else {
+        cartItemsEl.innerHTML = cart.map(item => `
+          <div class="cart-item">
+            ${item.img ? `<img src="${item.img}" alt="${item.name}">` : `<div style="width:72px;height:72px;border-radius:12px;background:#1a2826;display:grid;place-items:center;color:#7fa79a;font-size:12px">Multi Vet</div>`}
+            <div>
+              <h4>${item.name}</h4>
+              <p>${item.cat || ''}</p>
+              <p>${money(item.price)}</p>
+              <div class="cart-qty">
+                <button class="qty-btn" data-action="dec" data-id="${item.id}">-</button>
+                <span>${item.qty}</span>
+                <button class="qty-btn" data-action="inc" data-id="${item.id}">+</button>
+              </div>
+            </div>
+            <button class="cart-remove" data-action="remove" data-id="${item.id}">حذف</button>
+          </div>`).join('');
+      }
+      const lines = cart.map(i => `- ${i.name} × ${i.qty}${(Number(i.price)||0)>0 ? ' = ' + ((Number(i.price)||0)*i.qty) + ' ج.م' : ''}`);
+      const msg = `طلب جديد من موقع Multi Vet:%0A${lines.join('%0A')}${sum>0 ? '%0Aالإجمالي: ' + sum + ' ج.م' : ''}%0A%0Aالاسم:%0Aالعنوان:%0Aرقم الهاتف:`;
+      cartWhatsapp.href = 'https://wa.me/201004898046?text=' + msg;
+    }
+
+    function addToCart(product){
+      const found = cart.find(i => i.id === product.id);
+      if(found) found.qty += 1;
+      else cart.push({ ...product, qty: 1 });
+      saveCart(); renderCart();
+    }
+    function changeQty(id, delta){
+      const item = cart.find(i => i.id === id);
+      if(!item) return;
+      item.qty += delta;
+      if(item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      saveCart(); renderCart();
+    }
+    function removeItem(id){ cart = cart.filter(i => i.id !== id); saveCart(); renderCart(); }
+
+    document.querySelectorAll('.add-cart-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.p-card');
+        const product = {
+          id: card.dataset.id,
+          name: card.dataset.name,
+          price: Number(card.dataset.price || 0),
+          img: card.dataset.img,
+          cat: card.dataset.cat || ''
+        };
+        addToCart(product);
+        btn.classList.add('added');
+        btn.textContent = 'تمت الإضافة ✓';
+        setTimeout(()=>{ btn.classList.remove('added'); btn.textContent = 'أضف إلى السلة'; }, 900);
+        openCart();
+      });
+    });
+
+    cartItemsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-action]');
+      if(!btn) return;
+      const id = btn.dataset.id;
+      const action = btn.dataset.action;
+      if(action === 'inc') changeQty(id, 1);
+      if(action === 'dec') changeQty(id, -1);
+      if(action === 'remove') removeItem(id);
+    });
+
+    cartBtn.addEventListener('click', openCart);
+    cartClose.addEventListener('click', closeCart);
+    cartOverlay.addEventListener('click', closeCart);
+
+    loadCart();
+    renderCart();
+
+    // Checkout
+    const checkoutBtn = document.getElementById('checkoutBtn');
+    const checkoutModal = document.getElementById('checkoutModal');
+    const checkoutClose = document.getElementById('checkoutClose');
+    const checkoutForm = document.getElementById('checkoutForm');
+    const checkoutSummary = document.getElementById('checkoutSummary');
+    const checkoutStatus = document.getElementById('checkoutStatus');
+    const checkoutWhatsBtn = document.getElementById('checkoutWhatsBtn');
+    const orderItemsField = document.getElementById('orderItemsField');
+    const orderTotalField = document.getElementById('orderTotalField');
+    const orderIdField = document.getElementById('orderIdField');
+    const checkoutNext = document.getElementById('checkoutNext');
+    const checkoutPrev = document.getElementById('checkoutPrev');
+    const checkoutSubmit = document.getElementById('checkoutSubmit');
+    let checkoutStep = 1;
+
+    function buildOrderText(extra){
+      const lines = cart.map(i => `- ${i.name} x ${i.qty}${(Number(i.price)||0)>0 ? ' = ' + ((Number(i.price)||0)*i.qty) + ' ج.م' : ''}`);
+      const sum = cartSum();
+      const parts = [
+        'طلب جديد من موقع Multi Vet:',
+        ...lines,
+        sum>0 ? 'الإجمالي: ' + sum + ' ج.م' : 'الإجمالي: يتم التأكيد',
+      ];
+      if(extra && extra.orderId) parts.push('رقم الطلب: ' + extra.orderId);
+      if(extra && extra.name) parts.push('الاسم: ' + extra.name);
+      if(extra && extra.phone) parts.push('الهاتف: ' + extra.phone);
+      if(extra && extra.email) parts.push('الإيميل: ' + extra.email);
+      if(extra && extra.address) parts.push('العنوان: ' + extra.address);
+      if(extra && extra.payment) parts.push('الدفع: ' + extra.payment);
+      if(extra && extra.notes) parts.push('ملاحظات: ' + extra.notes);
+      return parts.join('\n');
+    }
+    function refreshCheckoutSummary(){
+      if(!checkoutSummary) return;
+      const data = checkoutForm ? Object.fromEntries(new FormData(checkoutForm).entries()) : {};
+      if(!cart.length){ checkoutSummary.textContent = 'السلة فارغة.'; return; }
+      checkoutSummary.innerHTML = `
+        <div style="margin-bottom:10px"><strong style="color:#fff">المنتجات</strong></div>
+        ${cart.map(i => `<div>${i.name} × ${i.qty}</div>`).join('')}
+        <div style="margin-top:10px"><strong style="color:#fff">الإجمالي:</strong> ${cartSum()>0 ? cartSum() + ' ج.م' : 'يتم التأكيد'}</div>
+        <hr style="border:none;border-top:1px solid var(--line);margin:14px 0">
+        <div><strong style="color:#fff">الاسم:</strong> ${data.name || '-'}</div>
+        <div><strong style="color:#fff">الهاتف:</strong> ${data.phone || '-'}</div>
+        <div><strong style="color:#fff">العنوان:</strong> ${data.address || '-'}</div>
+        <div><strong style="color:#fff">الدفع:</strong> ${data.payment || '-'}</div>
+      `;
+      orderItemsField.value = cart.map(i => `${i.name} x ${i.qty}`).join(' | ');
+      orderTotalField.value = cartSum()>0 ? (cartSum() + ' ج.م') : 'يتم التأكيد';
+    }
+    function setCheckoutStep(step){
+      checkoutStep = Math.max(1, Math.min(3, step));
+      document.querySelectorAll('#checkoutModal .co-panel').forEach(p => { p.style.display = p.dataset.panel == checkoutStep ? 'grid' : 'none'; });
+      document.querySelectorAll('#checkoutModal .co-step').forEach(s => {
+        const active = Number(s.dataset.step) === checkoutStep;
+        s.style.borderColor = active ? 'rgba(95,214,164,.35)' : 'var(--line)';
+        s.style.background = active ? 'rgba(95,214,164,.08)' : '#0c1716';
+        s.style.color = active ? '#f3f8f7' : '#9fb2ae';
+      });
+      checkoutPrev.style.display = checkoutStep > 1 ? 'inline-flex' : 'none';
+      checkoutNext.style.display = checkoutStep < 3 ? 'inline-flex' : 'none';
+      checkoutSubmit.style.display = checkoutStep === 3 ? 'inline-flex' : 'none';
+      if(checkoutStep === 3) refreshCheckoutSummary();
+    }
+    function validateCheckoutStep(){
+      if(checkoutStep === 1){
+        const name = checkoutForm.elements['name'];
+        const phone = checkoutForm.elements['phone'];
+        const address = checkoutForm.elements['address'];
+        if(!name.value.trim()){ name.focus(); return false; }
+        if(!phone.value.trim()){ phone.focus(); return false; }
+        if(!address.value.trim()){ address.focus(); return false; }
+      }
+      return true;
+    }
+    function openCheckout(){
+      if(!cart.length){ openCart(); return; }
+      refreshCheckoutSummary();
+      checkoutStatus.textContent = '';
+      closeCart();
+      checkoutModal.style.display = 'flex';
+      setCheckoutStep(1);
+    }
+    function closeCheckout(){ checkoutModal.style.display = 'none'; }
+
+    if(checkoutBtn) checkoutBtn.addEventListener('click', openCheckout);
+    if(checkoutClose) checkoutClose.addEventListener('click', closeCheckout);
+    if(checkoutModal) checkoutModal.addEventListener('click', (e)=>{ if(e.target === checkoutModal) closeCheckout(); });
+    if(checkoutNext) checkoutNext.addEventListener('click', ()=>{ if(validateCheckoutStep()) setCheckoutStep(checkoutStep+1); });
+    if(checkoutPrev) checkoutPrev.addEventListener('click', ()=> setCheckoutStep(checkoutStep-1));
+
+    if(checkoutWhatsBtn) checkoutWhatsBtn.addEventListener('click', () => {
+      const data = Object.fromEntries(new FormData(checkoutForm).entries());
+      const text = buildOrderText(data);
+      window.open('https://wa.me/201004898046?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    });
+
+    if(checkoutForm) checkoutForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if(!cart.length){ checkoutStatus.textContent = 'السلة فارغة.'; return; }
+      if(!validateCheckoutStep()){ setCheckoutStep(1); return; }
+      refreshCheckoutSummary();
+      const data = Object.fromEntries(new FormData(checkoutForm).entries());
+      checkoutStatus.textContent = 'جاري تأكيد الطلب...';
+      try {
+        const record = saveOrderRecord(data);
+        data.orderId = record.id;
+        orderIdField.value = record.id;
+        const body = new URLSearchParams(new FormData(checkoutForm)).toString();
+        try { await fetch('/', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body }); } catch(netErr) {}
+        checkoutStatus.innerHTML = `تم استلام طلبك بنجاح. رقم الطلب: <strong style="color:#fff">${record.id}</strong><br><a href="track.html?order=${encodeURIComponent(record.id)}&phone=${encodeURIComponent(record.phone)}" style="color:#5fd6a4;text-decoration:underline">تتبع طلبك من هنا</a>`;
+        const trackUrl = (location.origin && location.origin !== 'null' ? (location.origin + location.pathname.replace('index.html','') + 'track.html?order=' + encodeURIComponent(record.id) + '&phone=' + encodeURIComponent(record.phone)) : ('track.html?order=' + encodeURIComponent(record.id) + '&phone=' + encodeURIComponent(record.phone)));
+        const text = buildOrderText(data) + '\nرابط التتبع: ' + trackUrl;
+        window.open('https://wa.me/201004898046?text=' + encodeURIComponent(text), '_blank', 'noopener');
+        cart = []; saveCart(); renderCart(); checkoutForm.reset(); refreshCheckoutSummary(); setCheckoutStep(1);
+      } catch(err) {
+        checkoutStatus.textContent = 'حدث خطأ أثناء حفظ الطلب. جرّب مرة أخرى أو استخدم واتساب.';
+      }
+    });
+    // Product modal
+    const productModal = document.getElementById('productModal');
+    const pmClose = document.getElementById('pmClose');
+    const pmMain = document.getElementById('pmMain');
+    const pmThumbs = document.getElementById('pmThumbs');
+    const pmCat = document.getElementById('pmCat');
+    const pmName = document.getElementById('pmName');
+    const pmPrice = document.getElementById('pmPrice');
+    const pmDesc = document.getElementById('pmDesc');
+    const pmAddCart = document.getElementById('pmAddCart');
+    const pmShare = document.getElementById('pmShare');
+    let currentProduct = null;
+
+    function getProductFromCard(card){
+      const gallery = card.querySelector('.product-gallery');
+      const images = gallery ? (gallery.dataset.images||'').split(',').map(s=>s.trim()).filter(Boolean) : [card.dataset.img].filter(Boolean);
+      return {
+        id: card.dataset.id,
+        name: card.dataset.name,
+        price: Number(card.dataset.price || 0),
+        img: card.dataset.img,
+        cat: card.dataset.cat || '',
+        desc: card.dataset.desc || '',
+        images
+      };
+    }
+    function setPmImage(src){
+      pmMain.src = src;
+      pmThumbs.querySelectorAll('img').forEach(img => img.classList.toggle('active', img.dataset.src === src));
+    }
+    function openProductModal(product){
+      currentProduct = product;
+      pmCat.textContent = product.cat || '';
+      pmName.textContent = product.name || '';
+      pmPrice.textContent = money(product.price);
+      pmDesc.textContent = product.desc || '';
+      pmMain.src = product.images[0] || product.img || '';
+      pmMain.alt = product.name || '';
+      pmThumbs.innerHTML = product.images.map((src, i) => `<img src="${src}" data-src="${src}" class="${i===0?'active':''}" alt="">`).join('');
+      pmThumbs.querySelectorAll('img').forEach(img => img.addEventListener('click', ()=> setPmImage(img.dataset.src)));
+      productModal.classList.add('open');
+      history.replaceState(null,'','#product-' + product.id);
+    }
+    function closeProductModal(){
+      productModal.classList.remove('open');
+      if(location.hash.startsWith('#product-')) history.replaceState(null,'','#products');
+    }
+    pmClose.addEventListener('click', closeProductModal);
+    productModal.addEventListener('click', (e)=>{ if(e.target === productModal) closeProductModal(); });
+    pmAddCart.addEventListener('click', ()=>{ if(currentProduct){ addToCart(currentProduct); openCart(); } });
+    pmShare.addEventListener('click', async ()=>{
+      if(!currentProduct) return;
+      const url = location.origin && location.origin !== 'null' ? (location.origin + location.pathname + '#product-' + currentProduct.id) : (location.href.split('#')[0] + '#product-' + currentProduct.id);
+      const text = currentProduct.name + ' - Multi Vet';
+      if(navigator.share){
+        try { await navigator.share({ title: currentProduct.name, text, url }); return; } catch(e) {}
+      }
+      try { await navigator.clipboard.writeText(url); pmShare.textContent='تم نسخ الرابط'; setTimeout(()=>pmShare.textContent='مشاركة المنتج',1200); }
+      catch(e){ prompt('انسخ رابط المنتج:', url); }
+    });
+
+    document.querySelectorAll('.p-card').forEach(card => {
+      card.addEventListener('click', (e) => {
+        if(e.target.closest('.add-cart-btn') || e.target.closest('.gal-nav') || e.target.closest('.gal-dots')) return;
+        const id = card.dataset.id;
+        window.location.href = 'product.html?id=' + encodeURIComponent(id);
+      });
+    });
+
+    // Product gallery + lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbClose = document.getElementById('lbClose');
+    const lbPrev = document.getElementById('lbPrev');
+    const lbNext = document.getElementById('lbNext');
+    let lbImages = [];
+    let lbIndex = 0;
+    function openLightbox(images, index){
+      lbImages = images; lbIndex = index || 0;
+      lbImg.src = lbImages[lbIndex];
+      lightbox.classList.add('open');
+    }
+    function closeLightbox(){ lightbox.classList.remove('open'); }
+    function lbShow(i){ if(!lbImages.length) return; lbIndex = (i + lbImages.length) % lbImages.length; lbImg.src = lbImages[lbIndex]; }
+    lbClose.addEventListener('click', closeLightbox);
+    lbPrev.addEventListener('click', ()=> lbShow(lbIndex + 1)); // RTL
+    lbNext.addEventListener('click', ()=> lbShow(lbIndex - 1));
+    lightbox.addEventListener('click', (e)=>{ if(e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', (e)=>{ if(!lightbox.classList.contains('open')) return; if(e.key==='Escape') closeLightbox(); if(e.key==='ArrowRight') lbShow(lbIndex+1); if(e.key==='ArrowLeft') lbShow(lbIndex-1); });
+
+    document.querySelectorAll('.product-gallery').forEach(gal => {
+      const images = (gal.dataset.images || '').split(',').map(s=>s.trim()).filter(Boolean);
+      const main = gal.querySelector('.gallery-main');
+      const dots = Array.from(gal.querySelectorAll('.gal-dots span'));
+      let idx = 0;
+      function show(i){
+        idx = (i + images.length) % images.length;
+        main.src = images[idx];
+        dots.forEach((d,k)=> d.classList.toggle('active', k===idx));
+      }
+      gal.querySelector('.gal-prev').addEventListener('click', (e)=>{ e.stopPropagation(); show(idx+1); });
+      gal.querySelector('.gal-next').addEventListener('click', (e)=>{ e.stopPropagation(); show(idx-1); });
+      show(0);
+    });
+
+    // InstaPay quick transfer helper
+    const instapayPayBtn = document.getElementById('instapayPayBtn');
+    if (instapayPayBtn) {
+      instapayPayBtn.addEventListener('click', () => {
+        const number = '01004898046';
+        try { navigator.clipboard.writeText(number); } catch(err) {
+          try { const ta=document.createElement('textarea'); ta.value=number; ta.style.position='fixed'; ta.style.left='-9999px'; document.body.appendChild(ta); ta.focus(); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); } catch(e2) {}
+        }
+        prompt('رقم الشركة للتحويل على InstaPay (تم نسخه):', number);
+      });
+    }
+
+    // Vodafone Cash: open site and copy company number
+    const vcashPayBtn = document.getElementById('vcashPayBtn');
+    if (vcashPayBtn) {
+      vcashPayBtn.addEventListener('click', () => {
+        const number = '01004898046';
+        try { navigator.clipboard.writeText(number); } catch(err) {
+          try { const ta=document.createElement('textarea'); ta.value=number; ta.style.position='fixed'; ta.style.left='-9999px'; document.body.appendChild(ta); ta.focus(); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); } catch(e2) {}
+        }
+        prompt('رقم الشركة للتحويل على Vodafone Cash (تم نسخه):', number);
+      });
+    }
+
+    // Location gallery
+    const locationBtn = document.getElementById('locationBtn');
+    if (locationBtn) {
+      const locationImages = ['location-1.png','location-2.png','location-3.png','location-4.png','location-5.png'];
+      locationBtn.addEventListener('click', () => openLightbox(locationImages, 0));
+    }
+
+    // Product search
+    const productSearch = document.getElementById('productSearch');
+    const searchCount = document.getElementById('searchCount');
+    const noResults = document.getElementById('noResults');
+    const allCards = Array.from(document.querySelectorAll('.p-card'));
+    function applyProductSearch(){
+      const q = (productSearch.value || '').trim().toLowerCase();
+      let shown = 0;
+      allCards.forEach(card => {
+        const name = (card.dataset.name || '').toLowerCase();
+        const cat = (card.dataset.cat || '').toLowerCase();
+        const match = !q || name.includes(q) || cat.includes(q);
+        card.style.display = match ? '' : 'none';
+        if(match) shown++;
+      });
+      searchCount.textContent = q ? `النتائج: ${shown} من ${allCards.length}` : `إجمالي المنتجات: ${allCards.length}`;
+      noResults.style.display = shown === 0 ? 'block' : 'none';
+    }
+    productSearch.addEventListener('input', applyProductSearch);
+    applyProductSearch();
+
+    if (typeof openProductByHash === 'function') openProductByHash();
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
